@@ -24,9 +24,9 @@ Schemaänderungen des Dienstes stehen in `server/migrations/` und werden ausdrü
 
 ## Transport und Formatversionen
 
-`server-security/connection.json` verwendet `fmblog-server-connection/v2` und bindet SSH-Adresse, Hostschlüssel-Fingerabdruck, Datenbank-/Dienstidentität und öffentlichen Root-Schlüssel. Die API meldet ihre unterstützten Versionen vor Schreiboperationen. Alte HTTPS-Konfigurationen verlangen eine bewusste Neueinrichtung, ohne lokale Daten zu löschen.
+`server-security/connection.json` verwendet `fmblog-server-connection/v3` und speichert die WSS-Adresse, das TLS-Zertifikat, die Datenbank- und Dienstidentität sowie den öffentlichen Root-Schlüssel. Der Updater verwendet den Hostnamen oder die IP-Adresse aus dieser WSS-Adresse.
 
-Die API wird innerhalb des gepinnten SSH-Subsystems angesprochen. Der Dienst bietet darüber weder Shell/SFTP noch Portweiterleitung an. Der administrative sshd ist davon unabhängig. Eine Freigabe für HTTP auf Port 80 ist kein Beweis für eine SSH-Freigabe.
+Die Anwendung verbindet sich über WSS mit dem FMBlog-Dienst. Für Updates benötigt sie zusätzlich HTTP-Zugriff auf Port 80 des im Profil hinterlegten Hosts.
 
 Neue Fachoperationen verwenden `fmblog-operation/v3` mit Schema 3 (historische v2-Vorgänge bleiben lesbar), CIDv1/BLAKE3 und kanonischem DAG-CBOR. Originalprotokolle und PDFs erhalten `raw`-CIDs über ihre Originalbytes. Historische TSA-/SHA-256-Nachweise werden nicht umgeschrieben. Details stehen in [ADR-007](../architecture/adr-007-server-ipld.md), [Datenmodell](../reference/data-model.md) und [Sicherheitsarchitektur](./security.md).
 
@@ -34,7 +34,7 @@ Neue Fachoperationen verwenden `fmblog-operation/v3` mit Schema 3 (historische v
 
 Die vollständige Debian-Anleitung steht im Repository unter `server/debian/INSTALL.md`. Sie beschreibt Paketbau, PostgreSQL-17-Rollen und Peer-Zuordnung, Bootstrap, Hostschlüssel, systemd, Upgrade und Wiederanlauf. `server/README.md` dokumentiert Implementierung und konkrete Abnahmebelege einschließlich ihrer Grenzen.
 
-Der native Client und der Dienst werden getrennt ausgeliefert. Die folgende Release-Infrastruktur beschreibt den bisherigen Desktop-Updatepfad; der dort genannte Update-Dialog ist im neuen Serverbereich nicht eingebunden. Ein neues Release oder eine Veröffentlichung wird durch diese Dokumentation nicht ausgelöst.
+Der native Client und der Dienst werden getrennt ausgeliefert. Im Desktop-Client zeigt die Seite **Updates** die installierte Version an und erlaubt die manuelle Updateprüfung.
 
 ## 10) Auto‑Update (Tauri Updater)
 
@@ -55,16 +55,16 @@ Update-Dateien ersetzt nicht deren Signaturprüfung.
 
 ### 10.2 Release-Artefakte und Hosting
 
-GitLab baut und prüft die Anwendungen; GitHub Releases in `Ph0non/fmb-log-docs`
-verteilt sie. Client-Tags heißen `client-v2.0.0`, Server-Tags `server-v0.1.0`.
-Die automatischen Hooks verstehen außerdem `cv2.0.0` beziehungsweise `sv0.1.0`.
+Ab Client 2.12.2 bestimmt der Host im aktiven FMBlog-Serverprofil die Updatequelle.
+Die Updateprüfung liest `http://<Host>/gitlab/fmblog-downloads/client/stable/update.json`.
+Sie prüft die Signatur des Manifests, die Prüfsumme des verschlüsselten Archivs und
+die Signatur des entpackten Installers. Ohne eingerichtetes Profil pausiert sie.
 
-- v1 bleibt auf `https://github.com/Ph0non/fmb-log-docs/releases/latest/download/latest.json`.
-- v2 verwendet `https://github.com/Ph0non/fmb-log-docs/releases/download/client-v2-updates/latest.json`.
-- Neue Client- und Server-Releases dürfen niemals das globale GitHub-Latest ersetzen.
-- Client-Releases enthalten Installer, Signatur, verschlüsseltes Update und Manifest.
-- Server-Releases enthalten Debian-Paket, Prüfsummen und Installationsanleitung.
-  Der Server wird administrativ aktualisiert und verändert keinen Client-Update-Kanal.
+Windows-Installer stehen in den Releases von `Phonon/fmblog`. Für die manuelle
+Installation lautet der anonyme Downloadpfad `/gitlab/fmblog-downloads/client/<Version>/setup.exe`.
+Serverpakete erscheinen in der Generic Package Registry desselben Projekts als
+`fmblog-server`. Ältere v2-Clients erreichen das einmalige Übergangsupdate
+2.12.2 über ihren bisherigen GitHub-Kanal `client-v2-updates`.
 
 Vollständige Einrichtung und Fehlerbehandlung stehen in `ci/RELEASES.md` im Repository.
 
@@ -84,7 +84,7 @@ Update‑Einstellungen werden **nur lokal** gespeichert. Client v2 speichert sie
 
 ::: info Zusammenfassung (Updater)
 - Signierung: Private Key nur im Build/CI, Public Key in der App.
-- Hosting: GitHub Releases (`latest.json` + Assets), optional zusätzlich verschlüsselt (`*.cha`).
+- Interne Updates verwenden das verschlüsselte Archiv des signierten Client-Releases.
 - Nutzer: Start‑Check + Dialog + manuelle Prüfung in **Updates**.
 :::
 
