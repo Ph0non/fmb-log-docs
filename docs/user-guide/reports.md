@@ -13,7 +13,9 @@ Neue offizielle Abrechnungen erfordern das Recht **Abrechnungen erzeugen** (`rep
 
 Einbezogen werden die aktuellen gültigen Messversionen aller Gebinde der ausgewählten Messobjekte, auch bereits abgerechnete Messungen. Der Dienst prüft Ausgangsstand und Rechte vor Veröffentlichung erneut. Hat sich der Stand geändert, muss eine neue Vorschau geprüft werden.
 
-Sind Gebinde bereits in einer gültigen Abrechnung enthalten, zeigt die Vorschau die betroffenen Gebinde und Abrechnungen. Bestätigen Sie den vollständigen Ersatz ausdrücklich. Erst beim erfolgreichen zentralen Abschluss werden die früheren Abrechnungen vollständig ungültig, auch wenn nur einzelne ihrer Gebinde erneut abgerechnet werden. Ein Abbruch lässt sie gültig. Das erneute Herunterladen eines vorhandenen PDFs erzeugt keine neue Abrechnung.
+Sind Gebinde bereits als freigabefähig in einer gültigen Abrechnung enthalten, zeigt die Vorschau die betroffenen Gebinde und Abrechnungen. Bestätigen Sie den vollständigen Ersatz ausdrücklich. Erst beim erfolgreichen zentralen Abschluss werden die früheren Abrechnungen vollständig ungültig, auch wenn nur einzelne ihrer Gebinde erneut abgerechnet werden. Ein Abbruch lässt sie gültig. Das erneute Herunterladen eines vorhandenen PDFs erzeugt keine neue Abrechnung.
+
+Wurde ein Messobjekt mit seinen Gebinden als **nicht freigabefähig** exportiert, bleibt diese Abrechnung bei späteren Änderungen am Objekt, seinen Gebinden oder seinen Messungen gültig. Wird das Objekt nach Maßnahmen und neuen Messungen freigabefähig, kann es erneut abgerechnet werden. Beide Abrechnungen bleiben gültig, sofern kein anderes, damals freigabefähiges Gebinde den Ersatz auslöst. Für Änderungen an übergreifenden Berechnungsgrundlagen wie FMK, Nuklidvektoren oder Freigabewerten gelten weiterhin die bisherigen Invalidierungsregeln.
 
 Gebinde und Messungen zeigen ihren Exportstatus einschließlich Exportdatum oder **Früherer Export ungültig**. Fehlende lokale Nachweise werden als unbekannter Status ausgewiesen.
 
