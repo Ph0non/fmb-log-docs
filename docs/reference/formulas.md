@@ -65,7 +65,7 @@ Für aktuelle Auswertungen gilt bei MC2 und Gammaspektrometrie gleichermaßen: E
 
 Bei MC2 wird die effektive Nettoimpulsrate auf mindestens 0 begrenzt. Die statistische Unsicherheit verwendet weiterhin die gemessenen Brutto- und Hintergrundzählraten; Nachweisgrenzen und Konfidenzgrenzen werden weiterhin berechnet. Bei GS wird jeder negative ME-Wert im Originalprotokoll vor der Summenbildung auf 0 begrenzt. UG, OG und BS bleiben unverändert. Originalprotokolle und signierte Messdaten werden nicht überschrieben. Fehlt ein benötigtes Original, wird die Auswertung als nicht verfügbar angezeigt.
 
-Seit Berichtssnapshot v8 sind die für die GS-Prüfung benötigten Originalprotokolle innerhalb der bestehenden Größenbegrenzung enthalten. Neue Serverabrechnungen verwenden Berichtssnapshot v10. Bei bestätigtem GS-Nullbefund wird die Co-60-NWG jedes RPT-Abschnitts nach Umrechnung auf die Bezugsgröße mit 0,01 Bq/g bzw. 0,1 Bq/cm² verglichen. Gleichheit erfüllt die Anforderung. Die Schwellen sind unabhängig von FGW und SW. Überschreitet die Co-60-NWG die Schwelle, genügt bei einem bestätigten Nullbefund eine Live-time von mehr als 9000 s im betreffenden Spektrum. Maßgeblich sind alle für Nuklidvektoren verfügbaren Nuklide und die im Original-RPT ausgewiesene Live-time. Bereits ausgestellte Abrechnungen bis v9 bleiben mit ihren damaligen Rechenregeln prüfbar. Beim Rollout zuerst die Clients mit v10-Leseunterstützung aktualisieren, anschließend den Server. Offene ältere Abrechnungsvorbereitungen müssen neu erstellt werden.
+Seit Berichtssnapshot v8 sind die für die GS-Prüfung benötigten Originalprotokolle innerhalb der bestehenden Größenbegrenzung enthalten. Neue Serverabrechnungen verwenden Berichtssnapshot v11. Bei bestätigtem GS-Nullbefund wird die Co-60-NWG jedes RPT-Abschnitts in der Bezugsgröße des Originalprotokolls bewertet. Die Schwelle beträgt bei Massenmessungen 0,01 Bq/g und bei Oberflächenmessungen 0,1 Bq/cm². Für diesen Vergleich wird ausschließlich die Einheit innerhalb derselben Dimension normiert. Gleichheit erfüllt die Anforderung. Die Schwellen sind unabhängig von FGW und SW. Überschreitet die Co-60-NWG die Schwelle, genügt bei einem bestätigten Nullbefund eine Live-time von mehr als 9000 s im betreffenden Spektrum. Maßgeblich sind alle für Nuklidvektoren verfügbaren Nuklide und die im Original-RPT ausgewiesene Live-time. Bereits ausgestellte Abrechnungen bis v10 bleiben mit ihren damaligen Rechenregeln prüfbar. Beim Rollout zuerst die Clients mit v11-Leseunterstützung aktualisieren, anschließend den Server. Offene ältere Abrechnungsvorbereitungen müssen neu erstellt werden.
 
 
 ## Entnahmefaktor bei GS-Wischtests und GS-Kratzproben
@@ -75,6 +75,8 @@ Sofern der Entnahmefaktor $f_E$ noch nicht in der gammaspektrometrischen Auswert
 $$
 x_{\mathrm{korr}} = \frac{x}{f_E}, \qquad 0 < f_E \le 1
 $$
+
+Für die feste Co-60-Schwelle beim bestätigten GS-Nullbefund gilt die NWG des Originalprotokolls ohne zusätzliche Entnahme- oder Flächenkorrektur.
 
 Die Standardwerte sind **0,1** für Wischtests, **0,8** für Kratzproben auf glatten und **0,6** auf rauen Oberflächen. Die Werte sind editierbar. Bei aktivierter Checkbox zur bereits erfolgten Berücksichtigung entfällt diese zusätzliche Division. Fehlende Werte bleiben fehlend und Null bleibt Null. Die bestehende Behandlung negativer ME-Werte erfolgt vor der Entnahmekorrektur.
 
