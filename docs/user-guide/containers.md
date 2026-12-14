@@ -16,7 +16,7 @@ Unter **Messobjekte** legen Sie Messobjekte mit MeObj-Nr. und FMK an. Die Übers
 
 Im Gebindeformular wählen Sie zuerst das Messobjekt. Die FMK und ihre zulässigen Chargen, Stoffklassen und Freigabepfade werden daraus übernommen. Die FMK eines belegten Messobjekts kann nicht gewechselt werden; nur leere Messobjekte können gelöscht werden.
 
-Ein gemeinsamer Pfad muss für **alle Gebinde und sämtliche gültigen Messungen** einschließlich Zusatzprüfungen bestehen. Rot bedeutet, dass kein gemeinsamer Pfad mehr möglich ist. Gelb bedeutet, dass Daten, Messungen oder der Abschluss von Gebinden fehlen. Lokale Änderungen werden als vorläufig gekennzeichnet. Einzelne ausgeschlossene Pfade verhindern die Freigabe nicht, wenn ein anderer gemeinsamer Pfad besteht.
+Ein gemeinsamer Pfad muss für **alle Gebinde** einschließlich der erforderlichen Zusatzprüfungen bestehen. Die Anwendung vergleicht Massenmessungen mit Massenwerten und Oberflächenmessungen einschließlich MC2 mit Flächenwerten. Nur wenn eine Dimension fehlt und das Gebinde vollständig ist, rechnet sie in die fehlende Dimension um. Ein ungeeignetes direktes Ergebnis bleibt wirksam. Rot bedeutet, dass kein gemeinsamer Pfad mehr möglich ist. Gelb bedeutet, dass Daten, Messungen oder der Abschluss von Gebinden fehlen. Lokale Änderungen werden als vorläufig gekennzeichnet. Einzelne ausgeschlossene Pfade verhindern die Freigabe nicht, wenn ein anderer gemeinsamer Pfad besteht.
 
 ### Messhilfe
 
@@ -226,6 +226,8 @@ Neu importierte Messungsrevisionen beginnen ohne Rasterzuordnungen, damit
 geänderte MC2-Punkte keine alten Positionen übernehmen.
 
 ### Raster- und Messwertansicht
+
+Unter **Freigabefähigkeit** berücksichtigt das Raster die erforderlichen Vergleiche des Gebindes. Bei einer überschrittenen GS-Nachweisgrenze steht „! NWG“ am betroffenen Feld. Fehlende Grundlagen ergeben ein Fragezeichen.
 
 Die Rasteransicht zeigt Kennungen und Belegung. Die Messwertansicht zeigt je Fläche
 die höchste obere Grenze (OG) der Gesamtaktivität aus den aktuellen gültigen

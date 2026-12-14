@@ -1,4 +1,4 @@
-%% Allgemeiner Ablauf neuer Abrechnungen – Stand des Projektcodes: 2026-10-26.
+%% Allgemeiner Ablauf neuer Abrechnungen – Stand des Projektcodes: 2026-12-14.
 %% Quellen: packages/reports/src/capturedCalculation.ts; src/lib/releaseAssessment.ts;
 %% src/lib/measurementEvaluation.ts; packages/protocol/src/measurementReferences.ts;
 %% src/lib/releaseEval.ts; src/lib/reports/containerReport.ts; server/src/reports.ts.
@@ -21,10 +21,10 @@ flowchart TD
     end
 
     subgraph MEASUREMENT["2 · Aktivitäten und Nachweisgrenzen"]
-        METHOD -->|GS| GS["Gammaaktivitäten aus RPT: UG, OG, ME, BS<br/>Gesamtaktivität spezifisch = Gammasumme / Gammaanteil<br/>Flächenbezogene GS-Werte: Skalierung mit F / F_eff<br/>NWG je relevantem Gammanuklid und RPT-Abschnitt"]
+        METHOD -->|GS| GS["Gammaaktivitäten aus RPT: UG, OG, ME, BS<br/>Gesamtaktivität spezifisch = Gammasumme / Gammaanteil<br/>Flächenbezogene GS-Werte: Skalierung mit F / F_eff<br/>Nur + bei 16 Gammastrahlern berücksichtigen"]
         METHOD -->|MC2| MC2["Netto- und Nulleffektimpulsrate, jeweilige Messzeit<br/>Detektorfläche, NV-gewichtete Effizienz, Geometriefaktoren<br/>Zähl- und Kalibrierunsicherheit, statistische Parameter<br/>OG und NWG je Messpunkt; größte OG verwenden"]
         METHOD -->|Weitere Geräte| OTHER["Gespeicherte Aktivitätssummen, Einheit und Gammaanteil<br/>Gemeinsame Aktivitätsauswertung<br/>Separate NWG-Prüfung nur bei vorhandener Verfahrensauswertung"]
-        GS --> UNITS["Vergleichbare spezifische Aktivitäten bilden<br/>OG_M in Bq/g und OG_A in Bq/cm²<br/>OG_A = OG_M × c; Bq/m² = Bq/cm² × 10000<br/>Für die Freigabe zählt OG, nicht der beste Schätzwert"]
+        GS --> UNITS["Masse und Fläche direkt prüfen. MC2 zählt zur Fläche.<br/>Nur bei vollständigem Gebinde fehlende Dimension umrechnen<br/>OG_M in Bq/g und OG_A in Bq/cm²<br/>OG_A = OG_M × c; Bq/m² = Bq/cm² × 10000<br/>Für die Freigabe zählt OG, nicht der beste Schätzwert"]
         MC2 --> UNITS
         OTHER --> UNITS
     end
@@ -35,14 +35,14 @@ flowchart TD
         APPROVED -->|Nein| PENDING
         APPROVED -->|Ja| LIMIT["Je Messung sowie Haupt- und Zusatzpfad berechnen<br/>FGW_NV = 1 / Σ(pᵢ / FGWᵢ), pᵢ als Anteil 0 bis 1<br/>FGW_eff = FGW_NV × SW<br/>OG_eff = OG / KF; KF muss größer 0 sein"]
         FACTORS["SW und KF für Messjahr und Gerät<br/>Vorrang je Faktor: Gerät/Pfad → FMK/Pfad<br/>→ Gerät → FMK → Standard 1<br/>Fehlende Nuklid-FGW verhindern die Grenzwertberechnung"] -.-> LIMIT
-        LIMIT --> TEST{"Alle erforderlichen Prüfungen bestanden?<br/>Aktivität: OG_eff ≤ FGW_eff<br/>GS: jede erforderliche NWGᵢ &lt; FGWᵢ × SW<br/>MC2: jede Punkt-NWG &lt; FGW_NV × SW<br/>NWG ohne KF; keine manuelle Nichtfreigabe"}
+        LIMIT --> TEST{"Alle erforderlichen Prüfungen bestanden?<br/>Aktivität: OG_eff ≤ FGW_eff<br/>GS-Nullbefund · Co-60-NWG ≤ Schwelle oder bei Überschreitung Live-time &gt; 9000 s<br/>GS-Treffer · jede Nuklid-NWG ≤ pᵢ × FGW_NV,<br/>bei fehlendem Anteil gilt pγ × FGW_NV.<br/>MC2: jede Punkt-NWG &lt; FGW_NV × SW<br/>NWG ohne KF; keine manuelle Nichtfreigabe"}
         TEST -->|Fehlende Grundlage| PENDING
         TEST -->|Nein| FAILED["Pfad nicht bestanden<br/>Überschreitung, ungeeignetes Verfahren<br/>oder manuelle Nichtfreigabe mit Grund"]
         TEST -->|Ja| PASS["Pfad für diese Messung bestanden"]
         PASS --> OBJECT
         FAILED --> OBJECT
         PENDING --> OBJECT
-        OBJECT{"Besteht ein gemeinsamer Pfad<br/>für sämtliche gültigen Messungen aller Gebinde?<br/>Alle Kandidaten und Zusatzprüfungen berücksichtigen"}
+        OBJECT{"Besteht ein gemeinsamer Pfad<br/>für alle erforderlichen Messungen vollständiger Gebinde?<br/>Alle Kandidaten und Zusatzprüfungen berücksichtigen"}
         OBJECT -->|Ja| ASSIGN["Ersten gemeinsam bestandenen Pfad zuweisen<br/>Derselbe Hauptpfad für alle Mitglieder"]
         OBJECT -->|Nein| NORELEASE["Kein Freigabepfad zuweisen<br/>Nicht freigabefähig oder noch nicht abschließend bewertbar<br/>Gründe in Auswertung und Bericht erhalten"]
     end

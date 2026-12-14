@@ -61,6 +61,10 @@ Die Gebindeabrechnung enthält keine Summenzeile.
 
 ## Tagesabrechnung – Maximalwerte
 
+Ab Berichtssnapshot v13 vergleicht FMB Log Masse und Fläche direkt, wenn beide Arten gültiger Messungen vorliegen. MC2 zählt zur Fläche. Nur bei vollständigen Gebinden mit einer einzigen Messdimension rechnet FMB Log für einen erforderlichen zweiten Vergleich um. Die Herkunft des Faktors steht in der Bemerkung und unter **Historie → Verwendete Daten**. Bei einem einzelnen Pfad bleiben andere Messungen sichtbar. Nicht erforderliche Vergleiche zählen weder als Null noch als fehlendes Ergebnis.
+
+Solange das Gebinde unvollständig ist, bleiben fehlende Dimensionen offen und festgestellte Überschreitungen sichtbar. Die Freigabe erfordert Vollständigkeit, einen gemeinsamen bestandenen Pfad des Messobjekts und das Fehlen einer manuellen Sperre.
+
 Pro Gebinde und Blattabschnitt erscheinen die **maßgeblichen Messungen für Masse und Fläche**. Beide können aus derselben Messung stammen. Je Dimension wird die höchste Ausschöpfung ausgewählt:
 
 $$

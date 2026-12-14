@@ -1,4 +1,4 @@
-// Fachlicher Ablauf neuer Abrechnungen, Projektstand 2026-10-26.
+// Fachlicher Ablauf neuer Abrechnungen, Projektstand 2026-12-14.
 // Quellen: packages/reports/src/capturedCalculation.ts;
 // src/lib/{measurementEvaluation,releaseEval,releaseAssessment}.ts;
 // packages/protocol/src/{measurementReferences,yearFactors}.ts;
@@ -57,7 +57,7 @@ NV vorhanden und Messung verifizierbar?<BR ALIGN="LEFT"/></TD></TR>
 RPT-Gammasummen: UG, OG, ME, BS; Einheit und NWG.<BR ALIGN="LEFT"/>
 Spezifische Gesamtaktivität = Gammasumme / Gammaanteil.<BR ALIGN="LEFT"/>
 Flächenbezogene GS-Werte mit F / F_eff skalieren;<BR ALIGN="LEFT"/>
-NWG je relevantem Gammanuklid und RPT-Abschnitt.<BR ALIGN="LEFT"/></TD></TR>
+Nur + bei 16 Gammastrahlern berücksichtigen.<BR ALIGN="LEFT"/></TD></TR>
       <TR><TD BGCOLOR="#F2EDF7" ALIGN="LEFT"><B>MC2 · Oberflächenmessung</B><BR ALIGN="LEFT"/>
 Netto-/Nulleffektrate [Ips], jeweilige Messzeit [s],<BR ALIGN="LEFT"/>
 Detektorfläche [cm²], NV-gewichtete Effizienz, Geometrie,<BR ALIGN="LEFT"/>
@@ -75,7 +75,7 @@ Fehlende Grundlagen → noch nicht bewertbar, niemals Null.<BR ALIGN="LEFT"/></T
     <TABLE BORDER="1" COLOR="#A9B8C8" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8">
       <TR><TD BGCOLOR="#20334A" ALIGN="LEFT"><FONT COLOR="white" POINT-SIZE="13"><B>3 · Pfadprüfung je Messobjekt</B></FONT><BR ALIGN="LEFT"/></TD></TR>
       <TR><TD BGCOLOR="#E7F0FA" ALIGN="LEFT"><B>Gemeinsame Kandidaten aller Gebinde</B><BR ALIGN="LEFT"/>
-Schnittmenge der erlaubten Hauptpfade je Stoffgruppe.<BR ALIGN="LEFT"/>
+Masse und Fläche direkt prüfen. MC2 zählt zur Fläche.<BR ALIGN="LEFT"/>Nur bei vollständigem Gebinde fehlende Dimension umrechnen.<BR ALIGN="LEFT"/>Schnittmenge der erlaubten Hauptpfade je Stoffgruppe.<BR ALIGN="LEFT"/>
 Haupt-/Zusatzpfad für Gerät im NV geprüft oder Ausnahme<BR ALIGN="LEFT"/>
 für Messjahr, NV und fachlichen NV-Stand bestätigt?<BR ALIGN="LEFT"/>
 Sonst ist die Kombination noch nicht bewertbar.<BR ALIGN="LEFT"/></TD></TR>
@@ -87,9 +87,9 @@ SW/KF je Jahr, Vorrang: Gerät/Pfad → FMK/Pfad<BR ALIGN="LEFT"/>
 → Gerät → FMK → Standard 1.<BR ALIGN="LEFT"/></TD></TR>
       <TR><TD BGCOLOR="#FFF2CE" ALIGN="LEFT"><B>Aktivität UND Verfahrenseignung bestehen?</B><BR ALIGN="LEFT"/>
 OG_eff ≤ FGW_eff; keine manuelle Nichtfreigabe.<BR ALIGN="LEFT"/>
-GS: jede erforderliche NWGᵢ &lt; FGWᵢ × SW.<BR ALIGN="LEFT"/>
-MC2: jede Punkt-NWG &lt; FGW_NV × SW.<BR ALIGN="LEFT"/>
-NWG ohne KF; Gleichheit reicht bei NWG nicht aus.<BR ALIGN="LEFT"/>
+GS-Nullbefund · Co-60-NWG ≤ Schwelle oder<BR ALIGN="LEFT"/>bei Überschreitung Live-time &gt; 9000 s.<BR ALIGN="LEFT"/>
+GS-Treffer · jede Nuklid-NWG ≤ pᵢ × FGW_NV,<BR ALIGN="LEFT"/>bei fehlendem Anteil gilt pγ × FGW_NV.<BR ALIGN="LEFT"/>MC2: jede Punkt-NWG &lt; FGW_NV × SW.<BR ALIGN="LEFT"/>
+Co-60-Schwelle 0,01 Bq/g bzw. 0,1 Bq/cm².<BR ALIGN="LEFT"/>
 Fehlende Werte: offen; überschrittene Grenze: nicht bestanden.<BR ALIGN="LEFT"/></TD></TR>
       <TR><TD BGCOLOR="#FFF2CE" ALIGN="LEFT"><B>Ein Pfad für ALLE Messungen ALLER Mitglieder?</B><BR ALIGN="LEFT"/>
 Alle Kandidaten einschließlich Zusatzprüfungen auswerten.<BR ALIGN="LEFT"/>
@@ -193,7 +193,7 @@ Spätere relevante Datenänderungen können invalidieren.<BR ALIGN="LEFT"/></TD>
       </TR>
       <TR><TD COLSPAN="5"><FONT POINT-SIZE="9">Leserichtung: 1 → 2 → 3 ↓ 4 → 5 → 6 (untere Zeile von rechts nach links).</FONT></TD></TR>
       <TR><TD COLSPAN="5"><FONT POINT-SIZE="9">NV: Nuklidvektor · FGW: Freigabewert · OG: obere Grenze des Überdeckungsintervalls · NWG: Nachweisgrenze</FONT></TD></TR>
-      <TR><TD COLSPAN="5"><FONT POINT-SIZE="9">SW: Schwellenwertfaktor · KF: Korrekturfaktor · M/A: massen-/flächenspezifisch · Stand: 26.10.2026, aktuelle Projektlogik</FONT></TD></TR>
+      <TR><TD COLSPAN="5"><FONT POINT-SIZE="9">SW: Schwellenwertfaktor · KF: Korrekturfaktor · M/A: massen-/flächenspezifisch · Stand: 14.12.2026, aktuelle Projektlogik</FONT></TD></TR>
     </TABLE>
   >];
 
