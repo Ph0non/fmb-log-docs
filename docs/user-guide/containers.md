@@ -18,6 +18,8 @@ Im Gebindeformular wählen Sie zuerst das Messobjekt. Die FMK und ihre zulässig
 
 Ein gemeinsamer Pfad muss für **alle Gebinde** einschließlich der erforderlichen Zusatzprüfungen bestehen. Die Anwendung vergleicht Massenmessungen mit Massenwerten und Oberflächenmessungen einschließlich MC2 mit Flächenwerten. Nur wenn eine Dimension fehlt und das Gebinde vollständig ist, rechnet sie in die fehlende Dimension um. Ein ungeeignetes direktes Ergebnis bleibt wirksam. Rot bedeutet, dass kein gemeinsamer Pfad mehr möglich ist. Gelb bedeutet, dass Daten, Messungen oder der Abschluss von Gebinden fehlen. Lokale Änderungen werden als vorläufig gekennzeichnet. Einzelne ausgeschlossene Pfade verhindern die Freigabe nicht, wenn ein anderer gemeinsamer Pfad besteht.
 
+Unter **Prüfergebnis je Pfad** können Sie die Mess-ID in einem Prüfhinweis anklicken. Die Anwendung öffnet das zugehörige Gebinde und zeigt die geprüfte Messung in der erweiterten Detailansicht. Mit **Detailansicht verkleinern** kehren Sie zur Liste zurück. Die Messung bleibt ausgewählt. Über **Zurück zu Messobjekt** gelangen Sie zum Prüfhinweis.
+
 ### Messhilfe
 
 Die aufklappbare **Messhilfe** im Gebinde zeigt eine kompakte MC2-Tabelle: Oberflächenpfad, Freigabewert einschließlich SW, Nachweisgrenze (NWG) und maximal zulässige **Bruttoimpulsrate in Ips**. Gemeinsam verwendete Oberflächen-Zusatzpfade erscheinen nur einmal. Änderungen an Messdatum, Nulleffekt, Nulleffektmesszeit und Messzeit lösen eine Neuberechnung aus. Bereits bearbeitete Zeiten bleiben beim Nachladen der Gerätevorgaben erhalten. Der Nulleffekt beginnt bei 5 Ips; Zeiten, Fläche, Faktoren und Effizienzen stammen aus den aktuellen MC2-Gerätevorgaben. Bei einer ausgewählten Messung hat deren manuell hinterlegtes Messdatum Vorrang.
@@ -76,6 +78,21 @@ Beim Import werden Stammdaten eines **bestehenden** Gebindes nicht geändert. We
 :::
 
 Für das Ändern dieser Werte ist die Berechtigung `measurements.update` erforderlich (oder Admin).
+
+### Einzelmessungen mit Freigabewerten vergleichen
+
+Die Spalte **&lt;FGw** steht in beiden Listenansichten neben **Gültig**. Sie zeigt, ob die obere Grenze (OG) der einzelnen Messung die Freigabewerte eines zulässigen Pfades einhält. Die Berechnung berücksichtigt den Nuklidvektor, gegebenenfalls Entnahme- und Flächenkorrekturen sowie KF und SW.
+
+| Symbol | Bedeutung |
+|---|---|
+| Grüner Haken | Die korrigierte OG hält bei mindestens einem Pfad alle für diese Messung erforderlichen Grenzwerte ein. Gleichheit genügt. |
+| Gelbes Warnsymbol | Die Messung überschreitet die Grenzwerte. Für diese Messung greift bei mindestens einem Pfad die [OFK-Ausnahme](../reference/formulas.md#ofk-ausnahme) des vollständigen Gebindes. |
+| Rotes Kreuz | Die Messung überschreitet bei jedem infrage kommenden Pfad mindestens einen erforderlichen Grenzwert. Es greift keine OFK-Ausnahme. |
+| Strich | Die Fassung ist ungültig, historisch oder derzeit nicht bewertbar. |
+
+Liegen gültige Massen- und Oberflächenmessungen vor, zählt für jede Messung nur die eigene Messgröße. Verlangt ein Pfad beide Größen und fehlt eine davon, prüft die Einzelanzeige den umgerechneten Wert bereits vor Abschluss des Gebindes. Dabei werden auch ausgefilterte Messungen des Gebindes berücksichtigt.
+
+Ein Haken bestätigt ausschließlich den OG-Vergleich. Prüfen Sie die Nachweisgrenzen separat in den Messungsdetails. Auch bei durchgehend grünen Haken kann ein gemeinsamer Freigabepfad für das Messobjekt fehlen.
 
 ### Messungen auswählen und gemeinsam bearbeiten
 

@@ -1,0 +1,112 @@
+// Aus dem Projektverzeichnis mit dot -Tsvg docs/diagrams-src/freigabeentscheidung.dot -o docs/diagrams/freigabeentscheidung.svg rendern.
+digraph Freigabeentscheidung {
+  graph [rankdir=TB, bgcolor="white", pad=0.28, nodesep=0.25, ranksep=0.30,
+         fontname="DejaVu Sans", fontcolor="#18354F", labelloc=t, labeljust=l,
+         label=<<FONT POINT-SIZE="23"><B>Gammaspektrometrie und Freigabe von Gebinden</B></FONT><BR ALIGN="LEFT"/>
+<FONT POINT-SIZE="11">NV = Nuklidvektor   ·   NWG = Nachweisgrenze   ·   EKG = Erkennungsgrenze   ·   OG = obere Grenze   ·   FGW = Freigabewert</FONT><BR ALIGN="LEFT"/> >]
+  node [shape=box, style="rounded,filled", fillcolor="white", color="#AABFCE",
+        fontname="DejaVu Sans", fontcolor="#18354F", fontsize=11, margin="0.15,0.10"]
+  edge [color="#496882", penwidth=1.35, arrowsize=0.7,
+        fontname="DejaVu Sans Bold", fontsize=10, fontcolor="#284D6B"]
+
+  subgraph cluster_messung {
+    graph [style="rounded,filled", color="#D6E3EE", fillcolor="#F4F8FC", margin=16,
+           label=<<FONT POINT-SIZE="16"><B>01   Auswertung je Messung</B></FONT>>]
+
+    auswahl [label=<<B>Nuklidauswahl im NV</B><BR/>Alle als Gammastrahler klassifizierten Nuklide sind wählbar. Die Liste „realistischer“ Nuklide entfällt.<BR/>Der fehlerhafte Ru-106-Befund wurde aus den Protokollen entfernt.>]
+    node [fillcolor="#DFEEFC", color="#669AC9"]
+    bericht [label=<<B>Enthält der Bericht nach DIN ISO 11929 mindestens<BR/>ein anthropogenes Nuklid?</B>>]
+    co [label=<<B>Ist die NWG für Co-60 eingehalten?</B><BR/>Je nach Messung flächen- oder massenspezifisch prüfen.>]
+    zeit [label=<<B>Beträgt die Messzeit mehr als 9 000 s?</B>>]
+    im_nv [label=<<B>Ist das erkannte Nuklid im NV?</B><BR/>Für jedes erkannte Nuklid einzeln entscheiden.>]
+    fgw [label=<<B>Überschreitet die hochgerechnete OG<BR/>den FGW?</B><BR/>Schwellenwert (SW) und Korrekturfaktor (KF)<BR/>berücksichtigen. Vergleich gemäß Abschnitt 02.>]
+    nwg [label=<<B>Hält jedes erkannte Nuklid die NWG<BR/>nach Fall 1 bzw. Fall 2 ein?</B>>]
+
+    node [fillcolor="white", color="#AABFCE"]
+    bemerkung [label=<<B>Automatisch ins Bemerkungsfeld eintragen</B><BR ALIGN="LEFT"/><BR ALIGN="LEFT"/>
+<B>Massenspezifische Messung</B><BR ALIGN="LEFT"/>
+„Orientierungswert für NWG Co-60 bei<BR ALIGN="LEFT"/>
+&lt;Messzeit in Sekunden&gt;s nicht erreicht bei<BR ALIGN="LEFT"/>
+&lt;Probenmasse in Gramm&gt;g Probenmasse“<BR ALIGN="LEFT"/><BR ALIGN="LEFT"/>
+<B>Flächenspezifische Messung</B><BR ALIGN="LEFT"/>
+„Orientierungswert für NWG Co-60 bei<BR ALIGN="LEFT"/>
+&lt;Messzeit in Sekunden&gt;s nicht erreicht“<BR ALIGN="LEFT"/>>]
+    hochrechnung [label=<<B>Gesamtaktivität hochrechnen</B><BR/>OG aller erkannten anthropogenen Gammastrahler<BR/>summieren. Die Summe entspricht dem Gamma-Anteil<BR/>im NV. Daraus die OG der Gesamtaktivität ermitteln.>]
+    fall1 [label=<<B>Fall 1</B><BR/>NWG-Ziel = Anteil dieses<BR/>Nuklids im NV × FGW>]
+    fall2 [label=<<B>Fall 2</B><BR/>NWG-Ziel = Anteil aller<BR/>Gammastrahler im NV × FGW>]
+    basis [label=<<B>Für beide Fälle gilt der FGW des NV</B><BR/>Den Wert des jeweiligen Freigabepfads verwenden.<BR/>Nuklidspezifische FGW bleiben unberücksichtigt.>]
+    regeln [fillcolor="#EDF1F6", label=<<B>NWG-Bewertung für alle Messungen</B><BR/>Entnahmefaktor und Mittelungsflächenkorrektur<BR/>bleiben unberücksichtigt.>]
+
+    node [fillcolor="#DDF5EA", color="#51A385", fontcolor="#125943"]
+    nullwert [label=<<B>Aktivität mit 0 ansetzen</B><BR/>Kein relevantes Nuklid über der EKG nachgewiesen.>]
+    frei [label=<<B>Gebinde ist<BR/>freigabefähig</B>>]
+    node [fillcolor="#FDE9E7", color="#CE756A", fontcolor="#8C3028"]
+    laenger [label=<<B>Gebinde ist nicht freigabefähig</B><BR/>NWG nicht erreicht. Messzeit verlängern.>]
+    zu_hoch [label=<<B>Gebinde ist nicht<BR/>freigabefähig</B><BR/>FGW überschritten.>]
+    verfehlt [label=<<B>Gebinde ist nicht freigabefähig</B><BR/>„NWG für &lt;kommaseparierte Liste der<BR/>betreffenden Nuklide&gt; nicht eingehalten“>]
+
+    auswahl -> bericht [weight=5]
+    bericht -> co [label=" Nein"]
+    bericht -> hochrechnung [label=" Ja"]
+    co -> zeit [label=" Nein"]
+    co:w -> nullwert:w [label=" Ja"]
+    zeit -> laenger [label=" Nein", minlen=2]
+    zeit -> bemerkung [label=" Ja"]
+    bemerkung -> nullwert [weight=5]
+    hochrechnung -> im_nv [weight=5]
+    im_nv -> fall1 [label=" Ja"]
+    im_nv -> fall2 [label=" Nein"]
+    {fall1 fall2} -> basis -> fgw
+    fgw -> zu_hoch [label=" Ja"]
+    fgw -> nwg [label=" Nein"]
+    nwg -> verfehlt [label=" Nein"]
+    nwg -> frei [label=" Ja"]
+    nullwert -> regeln [style=invis, weight=3]
+  }
+
+  subgraph cluster_gebinde {
+    graph [style="rounded,filled", color="#D6E3EE", fillcolor="#F4F8FC", margin=16,
+           label=<<FONT POINT-SIZE="16"><B>02   Freigabeentscheidung je Gebinde</B></FONT>>]
+    node [fillcolor="#DFEEFC", color="#669AC9"]
+    beide [label=<<B>Liegen sowohl oberflächen- als auch massenspezifische<BR/>Messungen für das Gebinde vor?</B>>]
+    voll [label=<<B>Ist das Gebinde als<BR/>vollständig markiert?</B>>]
+    erkannt [label=<<B>Hat die Gammaspektrometrie<BR/>am Gebinde anthropogene<BR/>Radionuklide nachgewiesen?</B>>]
+
+    node [fillcolor="white", color="#AABFCE"]
+    getrennt [label=<<B>Messgrößen getrennt vergleichen</B><BR/>Massenspezifische Messwerte nur mit dem<BR/>massenspezifischen FGW vergleichen, flächenspezifische<BR/>nur mit dem oberflächenspezifischen FGW.>]
+    umrechnen [label=<<B>Fehlende Messgröße berechnen</B><BR/>Die hinterlegten Faktoren der Messung verwenden.<BR ALIGN="LEFT"/><BR ALIGN="LEFT"/>
+•  Mittelungs-/Bezugsmasse [kg]<BR ALIGN="LEFT"/>
+•  Wahre Messfläche [m²]<BR ALIGN="LEFT"/>
+•  Umrechnung [g/cm²]<BR ALIGN="LEFT"/>>]
+    vergleich [label=<<B>Mit dem zugehörigen FGW vergleichen</B><BR/>Für die fehlende Messgröße den<BR/>umgerechneten Wert verwenden.>]
+    og [label=<<B>Mit der ermittelten OG der Aktivität<BR/>den FGW prüfen</B><BR/>Weiter bei der FGW-Prüfung in Abschnitt 01.>]
+    node [fillcolor="#FFF1CE", color="#D1A04C", fontcolor="#795011"]
+    offen [label=<<B>Ablauf offen</B><BR/>Für unvollständige Gebinde fehlt<BR/>eine Vorgabe zur Umrechnung.>]
+    abzug [label=<<B>Natürliche Strahler abziehen</B><BR/>Noch nicht implementiert.>]
+    ausnahme [fillcolor="#DDF5EA", color="#51A385", fontcolor="#125943",
+      label=<<B>Gebinde ist freigabefähig</B><BR/>Siehe Hinweis zur Oberflächenkontamination.<BR/>NWG-Prüfung aus Abschnitt 01 beachten.>]
+    voraussetzung [fontcolor="#18354F", color="#AABFCE", fillcolor="#EDF1F6",
+      label=<<B>Wann passt der Hinweistext?</B><BR/>Bei mindestens einem OFK-Wert liegt die OG über dem FGW für Oberflächenkontamination.<BR/>Die radiochemische Auswertung aller Kratz- und Wischproben belegt ausschließlich natürliche Beiträge.>]
+    hinweis [fontcolor="#18354F", color="#AABFCE", fillcolor="white",
+      label=<<B>Hinweistext zur Oberflächenkontamination (OFK)</B><BR ALIGN="LEFT"/><BR ALIGN="LEFT"/>
+Die Gebinde xy weisen mindestens einen OFK-Wert auf, dessen Obere Grenze des<BR ALIGN="LEFT"/>
+Überdeckungsintervalls den Freigabewert der Oberflächenkontamination (gemäß StrlSchV,<BR ALIGN="LEFT"/>
+Anlage 4, Tabelle 1, Sp. 5) überschreitet. Die radiochemische Auswertung sämtlicher Kratz- und<BR ALIGN="LEFT"/>
+Wischproben der betreffenden Gebinde ergab, dass nur natürliche Strahler zur Aktivität<BR ALIGN="LEFT"/>
+beitragen. Es wird daher geschlussfolgert, dass die aufgrund der<BR ALIGN="LEFT"/>
+Oberflächenkontaminationsmessungen bestimmten Aktivitäten auch nur durch natürliche<BR ALIGN="LEFT"/>
+Strahler verursacht werden. Somit sind die Gebinde freigabefähig.<BR ALIGN="LEFT"/>>]
+
+    beide -> getrennt [label=" Ja", minlen=2]
+    beide -> voll [label=" Nein", minlen=2]
+    getrennt -> erkannt [minlen=2]
+    erkannt -> ausnahme [label=" Nein"]
+    erkannt -> abzug [label=" Ja"]
+    abzug -> og
+    voll -> offen [label=" Nein"]
+    voll -> umrechnen [label=" Ja", minlen=2]
+    umrechnen -> vergleich
+    ausnahme -> voraussetzung -> hinweis [style=dashed, arrowhead=none]
+    {og vergleich} -> voraussetzung [style=invis]
+  }
+}
