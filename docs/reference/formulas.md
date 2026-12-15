@@ -18,7 +18,7 @@ $$
 
 ## 3) Bestehenslogik (OG)
 
-Eine Messung besteht für einen Pfad, wenn:
+Der Aktivitätsvergleich einer Messung für einen Pfad ist bestanden, wenn folgende Bedingung erfüllt ist.
 
 $$
 OG_{\mathrm{eff}} \le FGW_{\mathrm{eff}}
@@ -30,7 +30,7 @@ Umrechnungen zwischen Bq/g und Bq/cm² benötigen eine Umrechnung g/cm² (z. B
 
 ## 5) Messobjekt und automatische Pfadwahl
 
-Die zulässigen Pfade des Messobjekts sind die Schnittmenge der zulässigen Hauptpfade seiner Gebinde. Für jeden Kandidaten müssen die erforderlichen Messungen jedes Gebindes die Prüfung ihrer jeweiligen Dimension bestehen. Massenpfade werden vor Flächenpfaden geprüft; innerhalb einer Einheit gilt aufsteigend:
+Die zulässigen Pfade des Messobjekts sind die Schnittmenge der zulässigen Hauptpfade seiner Gebinde. Jedes Gebinde muss den gemeinsamen Pfad nach allen erforderlichen Dimensions- und Eignungsprüfungen bestehen. Ab v14 kann dabei die [OFK-Ausnahme](#ofk-ausnahme) greifen. Massenpfade werden vor Flächenpfaden geprüft; innerhalb einer Einheit gilt aufsteigend:
 
 $$
 S(p) = \min_m \left(FGW_{NV(m),p} \cdot SW_{Jahr(m),Gerät(m),p}\right)
@@ -46,7 +46,7 @@ $$
 A_{eff}=\min(A_{wahr}, A_{max}),\quad c=\frac{m_{kg}}{10 A_{eff}},\quad X_A=X_M c,\quad X_M=X_A/c
 $$
 
-Das gilt für OG und nuklidspezifische NWG mit Flächen in m². Ohne Begrenzung gilt die wahre Fläche. Ohne gültigen Faktor bleibt eine erforderliche Umrechnung offen.
+Für die Umrechnung der OG werden Flächen in m² eingesetzt. Ohne Begrenzung gilt die wahre Fläche. Ohne gültigen Faktor bleibt eine erforderliche Umrechnung offen. Die GS-Nachweisgrenzen werden in der ursprünglichen Messdimension geprüft.
 
 In der Tagesabrechnung werden die Messungen mit der höchsten massen- und flächenspezifischen Ausschöpfung getrennt bestimmt. Fallen beide Maxima auf dieselbe Messung, wird diese einmal angezeigt. Die Gesamtaktivität verwendet weiterhin die Messung mit der höchsten **Massenausschöpfung**:
 
@@ -98,8 +98,16 @@ $$
 
 Die Linien-NWG ist kein Ersatz. Weder Messzeit noch SW, KF, Entnahmefaktor oder Flächenskalierung verändern diese NWG-Prüfung. Bei mehreren betroffenen Nukliden nennt die Anwendung jedes einmal.
 
-Seit v8 enthalten die Snapshots die benötigten GS-Originale innerhalb der bestehenden Größenbegrenzung. Ausgestellte Abrechnungen bis v12 bleiben mit ihren damaligen Regeln prüfbar. Beim Rollout zuerst die Clients mit v13-Leseunterstützung aktualisieren, anschließend den Server. Offene ältere Vorbereitungen müssen neu erstellt werden.
+Seit v8 enthalten die Snapshots die benötigten GS-Originale innerhalb der bestehenden Größenbegrenzung. Ausgestellte Abrechnungen bis v13 bleiben mit ihren damaligen Regeln prüfbar. Beim Rollout zuerst die Clients mit v14-Leseunterstützung aktualisieren, anschließend den Server. Offene ältere Vorbereitungen müssen neu erstellt werden.
 
+
+## Gebindebezogene OFK-Ausnahme ab v14 {#ofk-ausnahme}
+
+Historische Snapshots bis einschließlich v13 werden weiterhin ohne diese Ausnahme geprüft. Die Software prüft zuerst alle Einzelmessungen und die Eignung der Verfahren. Nur bei einem vollständigen Gebinde mit direkten Massen- und Flächenmessungen kommt die Ausnahme infrage. Mindestens eine gültige GS-Analyse muss vorliegen. Sämtliche gültigen GS-Analysen müssen auswertbar sein, einen Nullbefund ergeben und die Co-60-Prüfung einschließlich der Messzeitregel bestehen. Eine Probe genügt unabhängig von der Zuordnung zu auffälligen Rasterzellen.
+
+Überschreiten ausschließlich direkte OFK-Messungen mit MC2, CoMo oder LB124 am Pfad `OF` den Grenzwert, kann das Gebinde den geprüften Pfad trotzdem bestehen. Das gilt auch, wenn erst SW oder KF die Überschreitung im Vergleich $OG/KF > FGW_{NV} \cdot SW$ bewirkt. Alle anderen erforderlichen Prüfungen müssen bestanden sein. Fehlende Nachweise, ungeeignete Verfahren, verletzte NWG, andere Pfadüberschreitungen und manuelle Nichtfreigaben bleiben wirksam. Für das Messobjekt müssen alle Mitglieder denselben Hauptpfad einschließlich seines Zusatzpfads bestehen.
+
+Die Ausnahme beruht auf der Annahme natürlicher Beiträge. Bei einem anthropogenen GS-Befund bleibt die reguläre Bewertung bestehen. Es erfolgt kein rechnerischer Abzug natürlicher Strahler. Messpunkte, Rastermarkierungen, OG, Grenzwerte und Ausschöpfungen bleiben sichtbar. Die Gesamtaktivität ergibt sich weiterhin aus dem Massenmaximum. Die Softwareprüfung ersetzt keine fachliche oder regulatorische Beurteilung dieser Annahme.
 
 ## Entnahmefaktor bei GS-Wischtests und GS-Kratzproben
 

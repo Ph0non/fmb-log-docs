@@ -1,8 +1,8 @@
-// Fachlicher Ablauf neuer Abrechnungen, Projektstand 2026-12-14.
+// Fachlicher Ablauf neuer Abrechnungen, Projektstand 2026-12-15 · v14.
 // Quellen: packages/reports/src/capturedCalculation.ts;
 // src/lib/{measurementEvaluation,releaseEval,releaseAssessment}.ts;
 // packages/protocol/src/{measurementReferences,yearFactors}.ts;
-// src/lib/reports/containerReport.ts; server/src/reports.ts.
+// src/lib/reports/containerReport.ts; server/native/src/api/reports.rs.
 // Rendern: dot -Tsvg abrechnungsablauf.dot -o abrechnungsablauf.svg
 digraph Abrechnung {
   graph [
@@ -54,10 +54,12 @@ Explizite Werte → Ableitung → FMK-Standardumrechnung.<BR ALIGN="LEFT"/>
 Werte positiv, endlich, widerspruchsfrei? Gerät zugelassen,<BR ALIGN="LEFT"/>
 NV vorhanden und Messung verifizierbar?<BR ALIGN="LEFT"/></TD></TR>
       <TR><TD BGCOLOR="#F2EDF7" ALIGN="LEFT"><B>GS · Gammaspektrometrie</B><BR ALIGN="LEFT"/>
-RPT-Gammasummen: UG, OG, ME, BS; Einheit und NWG.<BR ALIGN="LEFT"/>
-Spezifische Gesamtaktivität = Gammasumme / Gammaanteil.<BR ALIGN="LEFT"/>
-Flächenbezogene GS-Werte mit F / F_eff skalieren;<BR ALIGN="LEFT"/>
-Nur + bei 16 Gammastrahlern berücksichtigen.<BR ALIGN="LEFT"/></TD></TR>
+RPT nach DIN ISO 11929 prüfen. Nur Zeilen mit + bei den<BR ALIGN="LEFT"/>
+16 Gammanukliden einschließlich Ru-106 berücksichtigen.<BR ALIGN="LEFT"/>
+Kein Treffer → Aktivität 0 und Co-60-NWG prüfen.<BR ALIGN="LEFT"/>
+Sonst Summe der identifizierten OG durch pγ teilen.<BR ALIGN="LEFT"/>
+Flächen mit F / F_eff skalieren, Entnahmefaktor einmal<BR ALIGN="LEFT"/>
+anwenden. Bei unklarer Tabelle bleibt die Prüfung offen.<BR ALIGN="LEFT"/></TD></TR>
       <TR><TD BGCOLOR="#F2EDF7" ALIGN="LEFT"><B>MC2 · Oberflächenmessung</B><BR ALIGN="LEFT"/>
 Netto-/Nulleffektrate [Ips], jeweilige Messzeit [s],<BR ALIGN="LEFT"/>
 Detektorfläche [cm²], NV-gewichtete Effizienz, Geometrie,<BR ALIGN="LEFT"/>
@@ -87,10 +89,21 @@ SW/KF je Jahr, Vorrang: Gerät/Pfad → FMK/Pfad<BR ALIGN="LEFT"/>
 → Gerät → FMK → Standard 1.<BR ALIGN="LEFT"/></TD></TR>
       <TR><TD BGCOLOR="#FFF2CE" ALIGN="LEFT"><B>Aktivität UND Verfahrenseignung bestehen?</B><BR ALIGN="LEFT"/>
 OG_eff ≤ FGW_eff; keine manuelle Nichtfreigabe.<BR ALIGN="LEFT"/>
-GS-Nullbefund · Co-60-NWG ≤ Schwelle oder<BR ALIGN="LEFT"/>bei Überschreitung Live-time &gt; 9000 s.<BR ALIGN="LEFT"/>
-GS-Treffer · jede Nuklid-NWG ≤ pᵢ × FGW_NV,<BR ALIGN="LEFT"/>bei fehlendem Anteil gilt pγ × FGW_NV.<BR ALIGN="LEFT"/>MC2: jede Punkt-NWG &lt; FGW_NV × SW.<BR ALIGN="LEFT"/>
-Co-60-Schwelle 0,01 Bq/g bzw. 0,1 Bq/cm².<BR ALIGN="LEFT"/>
-Fehlende Werte: offen; überschrittene Grenze: nicht bestanden.<BR ALIGN="LEFT"/></TD></TR>
+Nullbefund · Co-60-NWG ≤ 0,01 Bq/g bzw. 0,1 Bq/cm².<BR ALIGN="LEFT"/>
+Darüber nur bei Messzeit &gt; 9.000 s mit automatischem Hinweis.<BR ALIGN="LEFT"/>
+GS-Treffer · erst nach bestandenem Aktivitätsvergleich<BR ALIGN="LEFT"/>
+jede Nuklid-NWG ohne zusätzliche Faktoren prüfen.<BR ALIGN="LEFT"/>
+Fall 1 bei pᵢ &gt; 0 · NWG ≤ pᵢ × FGW_NV.<BR ALIGN="LEFT"/>
+Fall 2 bei pᵢ = 0 oder fehlend · NWG ≤ pγ × FGW_NV.<BR ALIGN="LEFT"/>
+MC2 · jede Punkt-NWG &lt; FGW_NV × SW.<BR ALIGN="LEFT"/></TD></TR>
+      <TR><TD BGCOLOR="#FFF2CE" ALIGN="LEFT"><B>Nur direkte OF-Überschreitungen im Gebinde?</B><BR ALIGN="LEFT"/>
+MC2, CoMo oder LB124, auch allein durch SW oder KF.<BR ALIGN="LEFT"/>
+Gebinde vollständig, Masse und Fläche direkt gemessen?<BR ALIGN="LEFT"/>
+Mindestens eine GS-Probe, alle gültigen GS negativ und<BR ALIGN="LEFT"/>
+geeignet? Alle übrigen Prüfungen bestanden?<BR ALIGN="LEFT"/>
+Ja → OFK-Ausnahme ohne Rasterabgleich dokumentieren.<BR ALIGN="LEFT"/>
+Sonst reguläre Bewertung, fehlende Grundlagen bleiben offen.<BR ALIGN="LEFT"/>
+Kein Abzug natürlicher Strahler.<BR ALIGN="LEFT"/></TD></TR>
       <TR><TD BGCOLOR="#FFF2CE" ALIGN="LEFT"><B>Ein Pfad für ALLE Messungen ALLER Mitglieder?</B><BR ALIGN="LEFT"/>
 Alle Kandidaten einschließlich Zusatzprüfungen auswerten.<BR ALIGN="LEFT"/>
 Massenpfade vor Flächenpfaden; je Einheit aufsteigend<BR ALIGN="LEFT"/>
@@ -118,6 +131,9 @@ Alle ausgewerteten Messungen, Mess-ID, Revision, Datum.<BR ALIGN="LEFT"/>
 Messmasse, wahre/wirksame Fläche und Verfahren.<BR ALIGN="LEFT"/>
 OG, FGW, SW, KF und Hinweise je Messung.<BR ALIGN="LEFT"/>
 Messbezugsmasse und Reststoffmasse nicht verwechseln.<BR ALIGN="LEFT"/>
+Messpunkte, OG, FGW und Ausschöpfung erhalten.<BR ALIGN="LEFT"/>
+OFK-Hinweis je Abschnitt mit Gebindenummern,<BR ALIGN="LEFT"/>
+Probenarten und ggf. Faktorbezug.<BR ALIGN="LEFT"/>
 Keine Summenzeile in den Gebindedetails.<BR ALIGN="LEFT"/></TD></TR>
       <TR><TD BGCOLOR="#F2EDF7" ALIGN="LEFT"><B>Nachvollziehbarer Umfang</B><BR ALIGN="LEFT"/>
 Zeitraum aus allen enthaltenen Messungen des Abschnitts,<BR ALIGN="LEFT"/>
@@ -162,13 +178,18 @@ Werte, Warnungen, Zeitraum und fehlende Grundlagen prüfen.<BR ALIGN="LEFT"/></T
   abschluss [group="links", label=<
     <TABLE BORDER="1" COLOR="#A9B8C8" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8">
       <TR><TD BGCOLOR="#20334A" ALIGN="LEFT"><FONT COLOR="white" POINT-SIZE="13"><B>6 · Autorisierung und zentraler Abschluss</B></FONT><BR ALIGN="LEFT"/></TD></TR>
+      <TR><TD BGCOLOR="#E7F0FA" ALIGN="LEFT"><B>Optional vor der Autorisierung</B><BR ALIGN="LEFT"/>
+PDF-Vorschau exportieren · wiederholbar.<BR ALIGN="LEFT"/>
+Alle Maxima und Details, Wasserzeichen auf jeder Seite.<BR ALIGN="LEFT"/>
+Ohne Signatur, Zeitstempel, Historie oder Exportstatus.<BR ALIGN="LEFT"/>
+Für den verbindlichen Abschluss weiter zur Ersatzprüfung.<BR ALIGN="LEFT"/></TD></TR>
       <TR><TD BGCOLOR="#FFF2CE" ALIGN="LEFT"><B>Gültige frühere Abrechnungen betroffen?</B><BR ALIGN="LEFT"/>
 Ja → ihren vollständigen Ersatz ausdrücklich bestätigen,<BR ALIGN="LEFT"/>
 auch bei nur teilweise erneut ausgewählten Gebinden.<BR ALIGN="LEFT"/>
 Nein → ohne Ersatzbestätigung fortfahren.<BR ALIGN="LEFT"/></TD></TR>
       <TR><TD BGCOLOR="#F2EDF7" ALIGN="LEFT"><B>Genau diese Vorschau autorisieren</B><BR ALIGN="LEFT"/>
 Signieren, Zeitstempel und zentralen Abschluss anfordern.<BR ALIGN="LEFT"/>
-Ausgabe erst nach zentraler Bestätigung.<BR ALIGN="LEFT"/></TD></TR>
+Verbindliche Ausgabe erst nach zentraler Bestätigung.<BR ALIGN="LEFT"/></TD></TR>
       <TR><TD BGCOLOR="#FFF2CE" ALIGN="LEFT"><B>Erneute Prüfung vor Veröffentlichung</B><BR ALIGN="LEFT"/>
 Datenversionen, Auswahl, Rechte und Ersatzumfang unverändert?<BR ALIGN="LEFT"/>
 Signatur, PDF und Zeitstempelnachweis erfolgreich?<BR ALIGN="LEFT"/></TD></TR>
@@ -193,7 +214,7 @@ Spätere relevante Datenänderungen können invalidieren.<BR ALIGN="LEFT"/></TD>
       </TR>
       <TR><TD COLSPAN="5"><FONT POINT-SIZE="9">Leserichtung: 1 → 2 → 3 ↓ 4 → 5 → 6 (untere Zeile von rechts nach links).</FONT></TD></TR>
       <TR><TD COLSPAN="5"><FONT POINT-SIZE="9">NV: Nuklidvektor · FGW: Freigabewert · OG: obere Grenze des Überdeckungsintervalls · NWG: Nachweisgrenze</FONT></TD></TR>
-      <TR><TD COLSPAN="5"><FONT POINT-SIZE="9">SW: Schwellenwertfaktor · KF: Korrekturfaktor · M/A: massen-/flächenspezifisch · Stand: 14.12.2026, aktuelle Projektlogik</FONT></TD></TR>
+      <TR><TD COLSPAN="5"><FONT POINT-SIZE="9">SW: Schwellenwertfaktor · KF: Korrekturfaktor · M/A: massen-/flächenspezifisch · Stand: 15.12.2026, v14</FONT></TD></TR>
     </TABLE>
   >];
 

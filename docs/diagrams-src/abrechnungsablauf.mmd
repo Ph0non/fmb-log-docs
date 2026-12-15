@@ -1,7 +1,7 @@
-%% Allgemeiner Ablauf neuer Abrechnungen – Stand des Projektcodes: 2026-12-14.
+%% Allgemeiner Ablauf neuer Abrechnungen – Stand des Projektcodes: 2026-12-15 · v14.
 %% Quellen: packages/reports/src/capturedCalculation.ts; src/lib/releaseAssessment.ts;
 %% src/lib/measurementEvaluation.ts; packages/protocol/src/measurementReferences.ts;
-%% src/lib/releaseEval.ts; src/lib/reports/containerReport.ts; server/src/reports.ts.
+%% src/lib/releaseEval.ts; src/lib/reports/containerReport.ts; server/native/src/api/reports.rs.
 %% Ältere Abrechnungen behalten ihre damalige Berechnung und Darstellung.
 flowchart TD
     START([Abrechnung erstellen]) --> SELECT["Messobjekte und Abrechnungsdatum wählen<br/>Alle zugehörigen Gebinde und aktuellen gültigen Messversionen<br/>einschließlich bereits abgerechneter Messungen"]
@@ -21,10 +21,15 @@ flowchart TD
     end
 
     subgraph MEASUREMENT["2 · Aktivitäten und Nachweisgrenzen"]
-        METHOD -->|GS| GS["Gammaaktivitäten aus RPT: UG, OG, ME, BS<br/>Gesamtaktivität spezifisch = Gammasumme / Gammaanteil<br/>Flächenbezogene GS-Werte: Skalierung mit F / F_eff<br/>Nur + bei 16 Gammastrahlern berücksichtigen"]
+        METHOD -->|GS| GS{"DIN ISO 11929 im RPT auswertbar?<br/>Identifikation mit + bei einem der 16 Gammanuklide<br/>einschließlich Ru-106?"}
+        GS -->|Tabelle unklar| PENDING
+        GS -->|Nein| ZERO["Aktivität 0 · Co-60-NWG in Messdimension<br/>≤ 0,01 Bq/g oder ≤ 0,1 Bq/cm²<br/>Darüber nur bei Messzeit &gt; 9.000 s mit automatischer Bemerkung"]
+        GS -->|Ja| SCALE["Summe der identifizierten OG / Gammaanteil pγ<br/>Bei Flächen mit F / F_eff skalieren<br/>Entnahmefaktor einmal anwenden"]
+        ZERO --> UNITS
+        SCALE --> UNITS
         METHOD -->|MC2| MC2["Netto- und Nulleffektimpulsrate, jeweilige Messzeit<br/>Detektorfläche, NV-gewichtete Effizienz, Geometriefaktoren<br/>Zähl- und Kalibrierunsicherheit, statistische Parameter<br/>OG und NWG je Messpunkt; größte OG verwenden"]
         METHOD -->|Weitere Geräte| OTHER["Gespeicherte Aktivitätssummen, Einheit und Gammaanteil<br/>Gemeinsame Aktivitätsauswertung<br/>Separate NWG-Prüfung nur bei vorhandener Verfahrensauswertung"]
-        GS --> UNITS["Masse und Fläche direkt prüfen. MC2 zählt zur Fläche.<br/>Nur bei vollständigem Gebinde fehlende Dimension umrechnen<br/>OG_M in Bq/g und OG_A in Bq/cm²<br/>OG_A = OG_M × c; Bq/m² = Bq/cm² × 10000<br/>Für die Freigabe zählt OG, nicht der beste Schätzwert"]
+        UNITS["Masse und Fläche direkt prüfen. MC2 zählt zur Fläche.<br/>Nur bei vollständigem Gebinde fehlende Dimension umrechnen<br/>OG_M in Bq/g und OG_A in Bq/cm²<br/>OG_A = OG_M × c; Bq/m² = Bq/cm² × 10000<br/>Für die Freigabe zählt OG, nicht der beste Schätzwert"]
         MC2 --> UNITS
         OTHER --> UNITS
     end
@@ -35,10 +40,14 @@ flowchart TD
         APPROVED -->|Nein| PENDING
         APPROVED -->|Ja| LIMIT["Je Messung sowie Haupt- und Zusatzpfad berechnen<br/>FGW_NV = 1 / Σ(pᵢ / FGWᵢ), pᵢ als Anteil 0 bis 1<br/>FGW_eff = FGW_NV × SW<br/>OG_eff = OG / KF; KF muss größer 0 sein"]
         FACTORS["SW und KF für Messjahr und Gerät<br/>Vorrang je Faktor: Gerät/Pfad → FMK/Pfad<br/>→ Gerät → FMK → Standard 1<br/>Fehlende Nuklid-FGW verhindern die Grenzwertberechnung"] -.-> LIMIT
-        LIMIT --> TEST{"Alle erforderlichen Prüfungen bestanden?<br/>Aktivität: OG_eff ≤ FGW_eff<br/>GS-Nullbefund · Co-60-NWG ≤ Schwelle oder bei Überschreitung Live-time &gt; 9000 s<br/>GS-Treffer · jede Nuklid-NWG ≤ pᵢ × FGW_NV,<br/>bei fehlendem Anteil gilt pγ × FGW_NV.<br/>MC2: jede Punkt-NWG &lt; FGW_NV × SW<br/>NWG ohne KF; keine manuelle Nichtfreigabe"}
+        LIMIT --> PROCEDURE["Aktivität zuerst vergleichen · OG_eff ≤ FGW_eff<br/>GS-Nullbefund nach Co-60-Regel<br/>Bei positivem GS-Befund nach bestandenem Vergleich<br/>jede Nuklid-NWG ohne Faktoren prüfen<br/>Fall 1 bei pᵢ &gt; 0 · NWG ≤ pᵢ × FGW_NV<br/>Fall 2 bei pᵢ = 0 oder fehlend · NWG ≤ pγ × FGW_NV<br/>MC2 je Punkt · NWG &lt; FGW_NV × SW"]
+        PROCEDURE --> TEST{"Alle erforderlichen Prüfungen im Gebinde bestanden<br/>und keine manuelle Nichtfreigabe?"}
         TEST -->|Fehlende Grundlage| PENDING
-        TEST -->|Nein| FAILED["Pfad nicht bestanden<br/>Überschreitung, ungeeignetes Verfahren<br/>oder manuelle Nichtfreigabe mit Grund"]
-        TEST -->|Ja| PASS["Pfad für diese Messung bestanden"]
+        TEST -->|Nein| EXCEPTION{"Nur direkte OF-Überschreitungen von MC2, CoMo oder LB124<br/>auch allein durch SW oder KF?<br/>Gebinde vollständig, Masse und Fläche direkt gemessen?<br/>Mindestens eine GS-Probe, alle gültigen GS negativ und geeignet?<br/>Alle übrigen Anforderungen erfüllt?"}
+        EXCEPTION -->|Ja| WAIVE["OFK-Ausnahme am Pfad dokumentieren<br/>Eine Probe genügt ohne Rasterabgleich<br/>OG, FGW, Ausschöpfung und Punktbewertungen erhalten<br/>Kein Abzug natürlicher Strahler"]
+        WAIVE --> PASS
+        EXCEPTION -->|Nein| FAILED["Pfad nicht bestanden<br/>Überschreitung, ungeeignetes Verfahren<br/>oder manuelle Nichtfreigabe mit Grund"]
+        TEST -->|Ja| PASS["Pfad für dieses Gebinde bestanden"]
         PASS --> OBJECT
         FAILED --> OBJECT
         PENDING --> OBJECT
@@ -50,7 +59,7 @@ flowchart TD
     subgraph REPORT["4 · Abrechnungswerte und Vorschau"]
         ASSIGN --> SHEETS
         NORELEASE --> SHEETS
-        SHEETS["Blätter nach FMK, Charge und Pfad bilden<br/>SON und NEM zusätzlich nach Stoffklasse<br/>Bei entsprechender NEM-Klasse zusätzlich nach Metall<br/>Nicht freigabefähige Ergebnisse gesondert ausweisen"]
+        SHEETS["Blätter nach FMK, Charge und Pfad bilden<br/>SON und NEM zusätzlich nach Stoffklasse<br/>Bei entsprechender NEM-Klasse zusätzlich nach Metall<br/>Nicht freigabefähige Ergebnisse gesondert ausweisen<br/>OFK-Hinweis je Abschnitt mit Gebindenummern,<br/>Probenarten und ggf. Faktorbezug"]
         SHEETS --> DETAILS["Gebindeabrechnung · Details<br/>Alle ausgewerteten Messungen mit Datum und Kennung<br/>Messmasse, wahre und wirksame Fläche, Verfahren<br/>OG, FGW, SW, KF und Hinweise; keine Summenzeile"]
         SHEETS --> MAXIMA["Tagesabrechnung · Maximalwerte je Gebinde und Blatt<br/>q_M = OG_M,eff / FGW_M,eff<br/>q_A = OG_A,eff / FGW_A,eff<br/>Massen- und Flächenmaximum getrennt auswählen<br/>Dieselbe Messung nur einmal darstellen"]
         MAXIMA --> TIES["Auswahl anhand ungerundeter Werte<br/>Bei Gleichstand: Messzeitpunkt, Mess-ID, Revisionskennung<br/>Werte und Faktoren jeweils aus der zugehörigen Messung<br/>Fehlende erforderliche Vergleiche: Maximum unvollständig"]
@@ -62,7 +71,8 @@ flowchart TD
     end
 
     subgraph FINISH["5 · Autorisierung, Abschluss und Nachweis"]
-        PREVIEW --> REPLACE{"Bereits gültige Abrechnungen betroffen?"}
+        PREVIEW -->|Optional vor Autorisierung| PDF["PDF-Vorschau exportieren · wiederholbar<br/>Alle Maxima und Details · Wasserzeichen auf jeder Seite<br/>Ohne Signatur, Zeitstempel, Historie oder Exportstatus"]
+        PREVIEW -->|Verbindlicher Abschluss| REPLACE{"Bereits gültige Abrechnungen betroffen?"}
         REPLACE -->|Ja| CONFIRM["Vollständigen Ersatz der betroffenen Abrechnungen bestätigen<br/>Auch bisherige Abrechnungsanteile außerhalb der Neuauswahl betroffen"]
         REPLACE -->|Nein| AUTHORIZE
         CONFIRM --> AUTHORIZE["Genau diese Vorschau autorisieren und signieren<br/>Zeitstempeln und zentralen Abschluss anfordern"]
@@ -86,8 +96,8 @@ flowchart TD
     classDef result fill:#dcf4df,stroke:#4f8a5a,color:#193b20;
     classDef blocked fill:#fbe0df,stroke:#bc5955,color:#5c2421;
     class SELECT,NV,FMK,SIZE,FACTORS,MASS input;
-    class CAPTURE,YEAR,REF,GS,MC2,OTHER,UNITS,CANDIDATES,LIMIT,SHEETS,DETAILS,MAXIMA,TIES,ACTIVITY,SUMS,PREVIEW,CONFIRM,AUTHORIZE calc;
-    class READY,REFCHECK,METHOD,APPROVED,TEST,OBJECT,REPLACE,RECHECK check;
+    class CAPTURE,YEAR,REF,ZERO,SCALE,PROCEDURE,WAIVE,PDF,MC2,OTHER,UNITS,CANDIDATES,LIMIT,SHEETS,DETAILS,MAXIMA,TIES,ACTIVITY,SUMS,PREVIEW,CONFIRM,AUTHORIZE calc;
+    class READY,REFCHECK,METHOD,GS,EXCEPTION,APPROVED,TEST,OBJECT,REPLACE,RECHECK check;
     class PENDING,NORELEASE,RETRY warn;
     class START,PASS,ASSIGN,DONE result;
     class STOP,FAILED blocked;

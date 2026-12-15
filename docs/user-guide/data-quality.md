@@ -24,6 +24,16 @@ Die Tabelle zeigt je Messung die neu berechnete OG und das Ergebnis der Pfadprü
 
 Über die Messungsnummer öffnen Sie die geprüfte Fassung. Der Lauf ändert weder signierte Messungen noch ausgestellte Abrechnungen. Bei geändertem Datenstand starten Sie ihn erneut.
 
+### Neuberechnung übernehmen
+
+Wählen Sie einzelne abweichende GS-Messungen oder **Alle Abweichungen auswählen**. **Auswahl aufheben** entfernt die Häkchen. Die Übernahme ist online mit der Importberechtigung möglich. Gleichen Sie lokale Entwürfe zuerst ab. Für ein manuell gesetztes Datum gelten die bisherigen Importrechte.
+
+**Neuberechnung übernehmen** zeigt die Anzahl der ausgewählten Messungen. Prüfen Sie im Dialog Gebindenummer, Messungsnummer, bisherige Revision, Änderungen und die betroffenen Abrechnungen. Bei der Übernahme werden diese Abrechnungen ungültig. Dafür ist zusätzlich das Recht zum Erzeugen von Abrechnungen nötig. **Abbrechen** lässt die Messungen unverändert.
+
+Mit **Verbindlich übernehmen** speichern Sie signierte Revisionen in Gruppen von bis zu 100 Messungen. Client und Server prüfen das unveränderte RPT und die Vorgängerfassung. Nur die Einheit, die Gammasummen UG, OG, ME und BS, der Nullbefund und die nuklidspezifischen Nachweisgrenzen werden neu ermittelt. Die Bindungen zeigen auf aktuelle Fassungen desselben Gebindes und derselben FMK. Die ursprüngliche Datei mit ihrer CID, Messungsnummer, Probenahme, Bezugsgrößen, Datumsangaben, Rasterzuordnungen und manuelle Bemerkungen bleiben erhalten. Automatische Bemerkungen, Hochrechnungen und Pfadentscheidungen entstehen bei der Auswertung.
+
+Das Gebinde bleibt vollständig. Für reguläre Neuimporte bleibt die Sperre bestehen. Der MC2-Abgleich erzeugt keine neue Revision. Fehlende Originale, Konflikte oder geänderte Daten können die Übernahme verhindern. Prüfen Sie die Rückmeldung je Gruppe und das Ergebnis des automatisch wiederholten Prüflaufs.
+
 ## Vorgehen zur Korrektur
 
 ### Messungen im Serverbetrieb speichern

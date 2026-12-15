@@ -8,8 +8,9 @@ Neue offizielle Abrechnungen erfordern das Recht **Abrechnungen erzeugen** (`rep
 
 1. Unter **Tagesabrechnung** optional nach FMK filtern und vollständige Messobjekte sowie das Abrechnungsdatum wählen. **Alle vollständigen Messobjekte auswählen** hebt den FMK-Filter auf. Vor dem Signieren werden sämtliche enthaltenen Gebinde angezeigt. Einzelne Mitglieder können nicht ausgelassen werden; fehlende Messungen oder unvollständige Gebinde verhindern den endgültigen Abschluss.
 2. **Vorschau erstellen** und beide Teile einschließlich der Hinweise prüfen. Der Dienst erfasst dafür konkrete zentrale Datenversionen.
-3. Die Autorisierung genau dieser Vorschau bestätigen und **Signieren, zeitstempeln und zentral abschließen** wählen.
-4. Nach zentralem Abschluss das PDF ausgeben beziehungsweise unter **Historie → PDF prüfen und speichern** exportieren.
+3. Optional **PDF-Vorschau exportieren** wählen. Der Speicherdialog schlägt `Tagesabrechnung_<Datum>_<FMK>_Vorschau.pdf` vor. Das gemeinsame PDF enthält alle Tagesmaxima und Gebindedetails mit einem diagonalen Wasserzeichen „Vorschau“ auf jeder Seite. Sie können denselben Stand mehrfach exportieren. Dabei erfolgen weder Autorisierung noch Signatur oder Zeitstempelung. Historie, Exportstatus und vorhandene Abrechnungen bleiben unverändert.
+4. Für den verbindlichen Abschluss die Autorisierung genau dieser Vorschau bestätigen und **Abrechnung abschließen** wählen.
+5. Nach zentralem Abschluss das PDF ausgeben beziehungsweise unter **Historie → PDF prüfen und speichern** exportieren.
 
 Einbezogen werden die aktuellen gültigen Messversionen aller Gebinde der ausgewählten Messobjekte, auch bereits abgerechnete Messungen. Der Dienst prüft Ausgangsstand und Rechte vor Veröffentlichung erneut. Hat sich der Stand geändert, muss eine neue Vorschau geprüft werden.
 
@@ -60,6 +61,8 @@ Die in die Tagesabrechnung übernommenen Messungen sind jeweils in der gesamten 
 Die Gebindeabrechnung enthält keine Summenzeile.
 
 ## Tagesabrechnung – Maximalwerte
+
+Ab Berichtssnapshot v14 kann die [gebindebezogene OFK-Ausnahme](../reference/formulas.md#ofk-ausnahme) eine Überschreitung am Pfad OF bei ausschließlich negativen, geeigneten GS-Befunden zulassen. Je betroffenem Abschnitt erläutert ein gemeinsamer Hinweis die Annahme mit den tatsächlichen Gebindenummern und Probenarten. Er benennt auch ausschließlich faktorbedingte Überschreitungen. Die gemessenen OG, die Freigabewerte und beide Maxima bleiben erhalten. Historische Berichte bis v13 behalten ihre ursprüngliche Entscheidung.
 
 Ab Berichtssnapshot v13 vergleicht FMB Log Masse und Fläche direkt, wenn beide Arten gültiger Messungen vorliegen. MC2 zählt zur Fläche. Nur bei vollständigen Gebinden mit einer einzigen Messdimension rechnet FMB Log für einen erforderlichen zweiten Vergleich um. Die Herkunft des Faktors steht in der Bemerkung und unter **Historie → Verwendete Daten**. Bei einem einzelnen Pfad bleiben andere Messungen sichtbar. Nicht erforderliche Vergleiche zählen weder als Null noch als fehlendes Ergebnis.
 
