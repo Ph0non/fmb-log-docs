@@ -20,7 +20,7 @@ Aktuell werden drei Klassen von Auffälligkeiten angezeigt:
 
 Unter **Administration → Datenqualität** startet **Alle gültigen Messungen neu berechnen** eine Prüfung des lokalen Bestands. Sie umfasst auch eigene ausstehende Änderungen und Messungen in unvollständigen Gebinden. Online lädt die Anwendung fehlende Originale nach. Offline kann sie nur lokal verfügbare Dateien prüfen.
 
-Die Tabelle zeigt je Messung die neu berechnete OG und das Ergebnis der Pfadprüfung. Die Pfadprüfung berücksichtigt alle gültigen Messungen desselben Gebindes und dessen Vollständigkeit. Die OG und die automatischen Bemerkungen gehören jeweils zur angegebenen Messung. Bei GS können Sie Abweichungen zwischen den gespeicherten Werten und der Auswertung des RPT aufklappen. Bei MC2 gleicht die Anwendung die zugeordneten Punkte mit der CSV-Datei ab und behält Messzeiten und Auswertungsparameter bei. Fehlende Originale, unklare Zuordnungen oder Konflikte erscheinen als **nicht prüfbar**.
+Die Tabelle zeigt je Messung die neu berechnete OG und die FGW-Vergleiche in Bq/g und Bq/cm². Das Ergebnis des Pfads für das Gebinde berücksichtigt alle gültigen Messungen und die Vollständigkeit. Die OG und die automatischen Bemerkungen gehören jeweils zur angegebenen Messung. Bei GS können Sie Abweichungen zwischen den gespeicherten Werten und der Auswertung des RPT aufklappen. Bei MC2 gleicht die Anwendung die zugeordneten Punkte mit der CSV-Datei ab und behält Messzeiten und Auswertungsparameter bei. Fehlende Originale, unklare Zuordnungen oder Konflikte erscheinen als **nicht prüfbar**.
 
 Über die Messungsnummer öffnen Sie die geprüfte Fassung. Der Lauf ändert weder signierte Messungen noch ausgestellte Abrechnungen. Bei geändertem Datenstand starten Sie ihn erneut.
 

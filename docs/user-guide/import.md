@@ -56,13 +56,17 @@ Nach dem Speichern bleibt das **Importergebnis** sichtbar. Es unterscheidet übe
 
 Unter **Gebinde** stehen die ISO-11929-Werte beziehungsweise MC2-Messpunkte neben dem Originalprotokoll. Bei MC2 werden die effektive Messeffizienz und der höchste OG-Wert angezeigt; gespeicherte Messungen verwenden ihre gebundene FMK- und Nuklidvektorfassung.
 
+Unter dem editierbaren Feld **Bemerkung** erscheinen die **Automatischen Bemerkungen**, sobald Hinweise vorliegen. FMB Log erstellt die Liste bei jedem Öffnen aus Original und Auswertung. Ihre eigenen Angaben bleiben erhalten. Hervorgehobene Warnungen weisen beispielsweise auf eine abweichende Detektorfläche hin.
+
+Steht in der ISO-Tabelle anstelle der Messwerte ein Kommentar wie „AG-108M – rausgenommen, da Uns. 40.61“, erscheint er mit der Nuklidbezeichnung in dieser Liste. Das ausgeschlossene Nuklid entfällt in der Messwerttabelle und der Summe. Der separate Nuklid-NWG-Bericht bleibt erhalten. Eine vollständige Tabelle mit ausschließlich kommentierten Nukliden ergibt einen Nullbefund. Bei beschädigten Zahlenreihen oder einem fehlenden Tabellenende bricht der Import ab.
+
 Für die GS-Auswertung zählen die mit `+` markierten ISO-Zeilen von Mn-54, Co-57, Co-60, Zn-65, Nb-94, Ru-106, Ag-108m, Ag-110m, Sb-125, Cs-134, Cs-137, Ba-133, Ce-144, Eu-152, Eu-154 und Eu-155. Eine vollständige ISO-Tabelle ohne solche Treffer gilt als Nullbefund. Andere Zeilen bleiben im Original sichtbar. Die Anwendung summiert die oberen Grenzen der Treffer und rechnet sie über den gemeinsamen Anteil dieser 16 Nuklide im Jahresvektor auf die Gesamtaktivität hoch.
 
 Bei jeder aktuellen GS-Neuberechnung wird das verifizierte RPT erneut ausgewertet. Innerhalb eines Rechenlaufs kann dieselbe Datei mehrfach verwendet werden. Auch ältere Messungen benötigen dafür keinen erneuten Import. Fehlt das Original, bleibt die Auswertung offen. Bereits ausgestellte Abrechnungen behalten ihre damaligen Rechenregeln.
 
 Nur bei einem Nullbefund prüft die Anwendung die Co-60-Nachweisgrenze in der ursprünglichen Dimension. Bis einschließlich 0,01 Bq/g bzw. 0,1 Bq/cm² ist die Anforderung erfüllt. Bei einer höheren NWG genügt eine Live-time von mehr als 9000 Sekunden im selben Abschnitt. Genau 9000 Sekunden reichen dafür nicht aus. Fehlt eine eindeutige gültige NWG, bleibt die Eignung offen. Bei Überschreitung und fehlender Live-time bleibt das Ergebnis offen. Bei zu kurzer Messzeit erscheint „NWG nicht erreicht, Messzeit verlängern“. Greift die Ausnahme, ergänzt die Anwendung automatisch die Messzeit und bei Massenmessungen die Probenmasse aus dem RPT. Ihre eigene Bemerkung bleibt erhalten.
 
-Bei positivem Befund entfällt die Messzeitausnahme. Nach bestandener Aktivitätsprüfung sehen Sie für jedes identifizierte Gammanuklid die Nuklid-NWG und ihre Grenze. Bei positivem NV-Anteil gilt Fall 1, sonst Fall 2 mit dem gesamten Gammaanteil. Die Importvorschau zeigt direkte Vergleiche. Für die endgültige Pfadwahl zählt der Gebindekontext. Siehe [Rechner und Formeln](../reference/formulas.md).
+Bei positivem Befund entfällt die Messzeitausnahme. Nach bestandener Aktivitätsprüfung sehen Sie für jedes identifizierte Gammanuklid die Nuklid-NWG und ihre Grenze. Bei positivem NV-Anteil gilt Fall 1, sonst Fall 2 mit dem gesamten Gammaanteil. Die Spalte **FGW-Pfadvergleiche** zeigt die direkte und die umgerechnete OG mit den zugehörigen Freigabewerten. Für die endgültige Pfadwahl zählt der Gebindekontext. Siehe [Rechner und Formeln](../reference/formulas.md).
 
 ## MC2-Messparameter und Gerätevorgaben
 
@@ -77,6 +81,19 @@ Die Mittelungs-/Bezugsmasse wird mit höchstens vier Nachkommastellen angezeigt.
 Neue Importe erhalten aktuelle Gerätevorgaben. Neue Revisionen übernehmen aktuelle Vorgaben und bewahren ausdrückliche Faktorabweichungen und tatsächliche Messzeiten. Gerätestand, effektive Parameter und Originalfläche werden mit der Messrevision signiert. Änderungen an Gerätevorgaben verändern keine bestehenden Messrevisionen, Gültigkeitskennzeichen, Protokolle oder Abrechnungen und erzeugen keine automatischen Revisionen. Bewusst gespeicherte Messungsänderungen durchlaufen weiterhin die Prüfung betroffener Abrechnungen.
 
 Die relativen Standardunsicherheiten von Fläche, Geometrie und Emissionswahrscheinlichkeit werden unabhängig quadratisch kombiniert. Das MC2-Auswerteprotokoll nennt die verwendeten Faktoren, Unsicherheiten, Fläche, Nuklideffizienzen und tatsächlichen Punktzeiten. Bereits ausgestellte Abrechnungen behalten ihre damaligen Berechnungsregeln; aktuelle Auswertungen historischer Messungen verwenden die aktuelle Nettoeffektregel.
+
+Das MC2-Auswerteprotokoll übernimmt die Strahlungsart von der zugeordneten Originalposition. Geänderte Messzeiten und die Aufteilung auf mehrere Gebinde lassen diese Position unverändert. Fehlt bei einer älteren Teilmessung die Position, muss sich der Messpunkt eindeutig aus den Originalwerten bestimmen lassen. Bei Mehrdeutigkeit oder abweichenden Werten prüfen Sie die Zuordnung und das Originalprotokoll.
+
+## Einzelne MC2-Flächen erneut messen
+
+Wenn Sie nur einzelne Rasterzellen erneut messen, importieren Sie die neuen
+Punkte als **weitere Messung** für dasselbe Gebinde. Eine neue Revision der
+bisherigen Messung würde die gesamte Messreihe ersetzen. Wählen Sie anschließend
+unter [Oberflächen zuordnen](containers.md#einzelne-flachen-mit-dem-microcont-2-nachmessen)
+für die belegten Flächen **Kontrollmessung** oder **Nachmessung**.
+Im Serverbetrieb erscheint dieselbe Wahl bereits in der Importvorschau,
+sobald Sie unter **Rasterzuordnungen** ein belegtes Rasterfeld und einen
+neueren MC2-Messpunkt auswählen.
 
 ## Bekannte MC2-Protokolle ergänzen
 

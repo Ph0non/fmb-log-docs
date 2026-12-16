@@ -16,7 +16,7 @@ Unter **Messobjekte** legen Sie Messobjekte mit MeObj-Nr. und FMK an. Die Übers
 
 Im Gebindeformular wählen Sie zuerst das Messobjekt. Die FMK und ihre zulässigen Chargen, Stoffklassen und Freigabepfade werden daraus übernommen. Die FMK eines belegten Messobjekts kann nicht gewechselt werden; nur leere Messobjekte können gelöscht werden.
 
-Ein gemeinsamer Pfad muss für **alle Gebinde** einschließlich der erforderlichen Zusatzprüfungen bestehen. Die Anwendung vergleicht Massenmessungen mit Massenwerten und Oberflächenmessungen einschließlich MC2 mit Flächenwerten. Nur wenn eine Dimension fehlt und das Gebinde vollständig ist, rechnet sie in die fehlende Dimension um. Ein ungeeignetes direktes Ergebnis bleibt wirksam. Rot bedeutet, dass kein gemeinsamer Pfad mehr möglich ist. Gelb bedeutet, dass Daten, Messungen oder der Abschluss von Gebinden fehlen. Lokale Änderungen werden als vorläufig gekennzeichnet. Einzelne ausgeschlossene Pfade verhindern die Freigabe nicht, wenn ein anderer gemeinsamer Pfad besteht.
+Ein gemeinsamer Pfad muss für **alle Gebinde** einschließlich der erforderlichen Zusatzprüfungen bestehen. Die Anwendung ermittelt für jede gültige Messung die OG in Bq/g und Bq/cm² und prüft sie gegen die zugehörigen Freigabewerte. Dies gilt auch für MC2 und für Gebinde mit unterschiedlichen Messverfahren. Rot bedeutet, dass kein gemeinsamer Pfad mehr möglich ist. Gelb bedeutet, dass Daten, Messungen oder der Abschluss von Gebinden fehlen. Lokale Änderungen werden als vorläufig gekennzeichnet. Einzelne ausgeschlossene Pfade verhindern die Freigabe nicht, wenn ein anderer gemeinsamer Pfad besteht.
 
 Unter **Prüfergebnis je Pfad** können Sie die Mess-ID in einem Prüfhinweis anklicken. Die Anwendung öffnet das zugehörige Gebinde und zeigt die geprüfte Messung in der erweiterten Detailansicht. Mit **Detailansicht verkleinern** kehren Sie zur Liste zurück. Die Messung bleibt ausgewählt. Über **Zurück zu Messobjekt** gelangen Sie zum Prüfhinweis.
 
@@ -90,7 +90,7 @@ Die Spalte **&lt;FGw** steht in beiden Listenansichten neben **Gültig**. Sie ze
 | Rotes Kreuz | Die Messung überschreitet bei jedem infrage kommenden Pfad mindestens einen erforderlichen Grenzwert. Es greift keine OFK-Ausnahme. |
 | Strich | Die Fassung ist ungültig, historisch oder derzeit nicht bewertbar. |
 
-Liegen gültige Massen- und Oberflächenmessungen vor, zählt für jede Messung nur die eigene Messgröße. Verlangt ein Pfad beide Größen und fehlt eine davon, prüft die Einzelanzeige den umgerechneten Wert bereits vor Abschluss des Gebindes. Dabei werden auch ausgefilterte Messungen des Gebindes berücksichtigt.
+Die Einzelanzeige prüft jede Messung bereits vor Abschluss des Gebindes gegen Haupt- und gegebenenfalls Zusatzpfad. Auch ein umgerechneter Wert kann einen Pfad ausschließen. Bei einem Einzelpfad zeigt die Anwendung denselben Grenzwert in beiden Einheiten an. Für die gebindebezogene OFK-Ausnahme berücksichtigt sie auch ausgefilterte Messungen.
 
 Ein Haken bestätigt ausschließlich den OG-Vergleich. Prüfen Sie die Nachweisgrenzen separat in den Messungsdetails. Auch bei durchgehend grünen Haken kann ein gemeinsamer Freigabepfad für das Messobjekt fehlen.
 
@@ -214,9 +214,8 @@ Wählen Sie die Arbeitsrichtung:
 - **Messpunkt → Fläche:** Einen Messpunkt auswählen, dann eine Fläche anklicken.
 - **Fläche → Messpunkt:** Eine Fläche auswählen, dann einen Messpunkt anklicken.
 
-Der zweite Klick speichert die einzelne Zuordnung sofort. Ein zusätzlicher
-Speicherschritt entfällt. Danach wird die aktive Auswahl aufgehoben; der nächste
-Punkt wird nicht automatisch ausgewählt. Eine neue Auswahl ersetzt die bisherige.
+Bei freien Flächen speichert der zweite Klick die Zuordnung sofort. Danach wird
+die aktive Auswahl aufgehoben. Den nächsten Punkt wählen Sie selbst aus.
 Wand und Innen/Außen lassen sich unabhängig davon wechseln. Die Flächenliste
 bietet dieselben Aktionen per Tastatur. Das 3D-Modell dient der Orientierung;
 ein Modellklick öffnet die betreffende 2D-Wand und verändert keine Zuordnung.
@@ -242,13 +241,41 @@ sie sind im Revisionsmenü des Rasterbereichs schreibgeschützt einsehbar.
 Neu importierte Messungsrevisionen beginnen ohne Rasterzuordnungen, damit
 geänderte MC2-Punkte keine alten Positionen übernehmen.
 
+### Einzelne Flächen mit dem Microcont 2 nachmessen
+
+Importieren Sie die neuen Punkte als **weitere Messreihe** zum selben Gebinde.
+Ordnen Sie nur die neu gemessenen Flächen zu. Bei einer Fläche mit älteren
+MC2-Punkten anderer Messreihen zeigt der Dialog die bisherigen und neuen
+Punkte mit Messzeit und OG in Bq/cm².
+
+- **Kontrollmessung** ist vorausgewählt. Alle bisher aktiven Punkte und der neue Punkt zählen. Die höchste OG bleibt maßgeblich.
+- **Nachmessung** löst die aufgeführten älteren MC2-Punkte nur auf dieser Fläche ab. Andere Flächen und Messgeräte bleiben unverändert.
+
+Mit **Für alle weiteren belegten Flächen dieser Messreihe übernehmen** sparen
+Sie sich weitere Rückfragen. **Erneut fragen** hebt diese Vorgabe auf. Beim
+Schließen des Rasterbereichs verfällt die Vorgabe. Bei **Nach Messreihenfolge
+zuordnen** treffen Sie die Wahl einmal für die in der Vorschau gezeigten
+Überschneidungen.
+
+Beispiel mit 34 belegten Innenflächen und zwei nachgemessenen Flächen auf Wand A.
+Nach Wahl von **Nachmessung** zählen auf A die zwei neuen Punkte und auf den
+übrigen 32 Flächen die bisherigen. Das Zeichen **↻** kennzeichnet die Ablösung.
+Ein Klick auf die Fläche zeigt auch die abgelösten Werte.
+
+Für die zeitliche Reihenfolge zählt die Messzeit des einzelnen Gerätepunkts.
+Punkte mit gleicher oder späterer Messzeit bleiben aktiv. Wird die neue Messung
+ungültig oder ihre Zuordnung entfernt, zählen die früheren Punkte wieder,
+soweit keine weitere Nachmessung sie ablöst. **Zuordnung entfernen** löscht
+keinen Messwert. Auch der nun unzugeordnete Punkt zählt weiter für die
+Freigabe und Gebindeabrechnung.
+
 ### Raster- und Messwertansicht
 
 Unter **Freigabefähigkeit** berücksichtigt das Raster die erforderlichen Vergleiche des Gebindes. Bei einer überschrittenen GS-Nachweisgrenze steht „! NWG“ am betroffenen Feld. Fehlende Grundlagen ergeben ein Fragezeichen.
 
 Die Rasteransicht zeigt Kennungen und Belegung. Die Messwertansicht zeigt je Fläche
 die höchste obere Grenze (OG) der Gesamtaktivität aus den aktuellen gültigen
-zugeordneten Messungen beziehungsweise MC2-Punkten. Umschaltbar sind Bq/g und
+zugeordneten Messungen beziehungsweise aktiven MC2-Punkten. Umschaltbar sind Bq/g und
 Bq/cm². Bei MC2 fließen nur die dieser Fläche zugeordneten Punkte ein.
 Die bestehenden Nuklidvektoren und Umrechnungsfaktoren werden verwendet; es erfolgt
 keine Aufteilung oder Summierung über mehrfach zugeordnete Flächen und keine
@@ -269,13 +296,11 @@ kann ausgeblendet werden. Es ist schematisch und liefert keine Messflächen.
 Ohne WebGL bleibt die 2D-Ansicht vollständig bedienbar.
 
 Zuordnungsänderungen benötigen die Berechtigung zum Ändern von Messungen und
-werden atomar gespeichert und signiert. Die Oberflächenzuordnung ist eine ergänzende
-Information; für die Gebindeabrechnung ist die Zuordnung der Messung zum Gebinde maßgeblich.
-Das Ändern, Entfernen oder Rückgängigmachen einer Oberflächenzuordnung erzeugt keinen
-Audit-Eintrag und verändert weder die Gültigkeit noch den Exportstatus einer Gebindeabrechnung.
-Rastertyp und Zuordnungen werden synchronisiert;
-alle beteiligten Clients müssen die Rastererweiterung unterstützen. Bestehende
-Signaturen ohne Rasterdaten bleiben gültig.
+werden gemeinsam gespeichert und signiert. Eine ausdrückliche Nachmessung
+kann die [Freigabe und Gebindeabrechnung](reports.md#tagesabrechnung-–-maximalwerte)
+ändern. Bereits gespeicherte Abrechnungen behalten ihren damaligen Datenstand.
+Aktualisieren Sie vor der ersten Nachmessung den Server und alle beteiligten
+Clients. Bestehende Signaturen ohne Nachmessungen bleiben gültig.
 
 ### Reststoffmassen in der Gebindeabrechnung
 

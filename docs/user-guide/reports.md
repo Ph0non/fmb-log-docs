@@ -62,13 +62,20 @@ Die Gebindeabrechnung enthält keine Summenzeile.
 
 ## Tagesabrechnung – Maximalwerte
 
-Ab Berichtssnapshot v14 kann die [gebindebezogene OFK-Ausnahme](../reference/formulas.md#ofk-ausnahme) eine Überschreitung am Pfad OF bei ausschließlich negativen, geeigneten GS-Befunden zulassen. Je betroffenem Abschnitt erläutert ein gemeinsamer Hinweis die Annahme mit den tatsächlichen Gebindenummern und Probenarten. Er benennt auch ausschließlich faktorbedingte Überschreitungen. Die gemessenen OG, die Freigabewerte und beide Maxima bleiben erhalten. Historische Berichte bis v13 behalten ihre ursprüngliche Entscheidung.
+Ab Berichtssnapshot v16 zählen bei MC2 die [aktiven Messpunkte](containers.md#einzelne-flachen-mit-dem-microcont-2-nachmessen).
+Bei einer Teilnachmessung nennt die Bemerkung die abgelösten Punktnummern. Eine vollständig
+abgelöste Messreihe bleibt mit diesem Hinweis im Detailblatt sichtbar. Sie trägt
+keinen Wert zu Maxima und Gesamtaktivität bei. Unter **Historie → Verwendete Daten**
+bleiben die ursprünglichen Punktwerte und die Zuordnungen nachvollziehbar.
+Frühere Abrechnungen verwenden weiterhin ihre damaligen Rechenregeln.
 
-Ab Berichtssnapshot v13 vergleicht FMB Log Masse und Fläche direkt, wenn beide Arten gültiger Messungen vorliegen. MC2 zählt zur Fläche. Nur bei vollständigen Gebinden mit einer einzigen Messdimension rechnet FMB Log für einen erforderlichen zweiten Vergleich um. Die Herkunft des Faktors steht in der Bemerkung und unter **Historie → Verwendete Daten**. Bei einem einzelnen Pfad bleiben andere Messungen sichtbar. Nicht erforderliche Vergleiche zählen weder als Null noch als fehlendes Ergebnis.
+Ab Berichtssnapshot v15 zeigt die Gebindeabrechnung für jede Messung die OG und den FGW in **Bq/g und Bq/cm²**. Bei einem Pfadpaar gelten je Einheit die zugehörigen FGW, SW und KF. Bei einem Einzelpfad rechnet FMB Log den einen FGW auch in die zweite Einheit um. Für die Entscheidung zählt nur der konfigurierte Pfad. Die Herkunft des Faktors steht in der Bemerkung und unter **Historie → Verwendete Daten**.
 
-Solange das Gebinde unvollständig ist, bleiben fehlende Dimensionen offen und festgestellte Überschreitungen sichtbar. Die Freigabe erfordert Vollständigkeit, einen gemeinsamen bestandenen Pfad des Messobjekts und das Fehlen einer manuellen Sperre.
+Die [gebindebezogene OFK-Ausnahme](../reference/formulas.md#ofk-ausnahme) kann bei ausschließlich negativen, geeigneten GS-Befunden eine direkte OF-Überschreitung abdecken. Ab v15 schließt sie gegebenenfalls auch die umgerechnete Massenüberschreitung derselben Messung im selben Pfadpaar ein. Beide Überschreitungen bleiben sichtbar und zählen für die Maxima. Der Hinweis im betroffenen Abschnitt nennt die Gebindenummern, Probenarten und gegebenenfalls den Einfluss von SW oder KF. Frühere Abrechnungen behalten ihre ursprüngliche Entscheidung und Darstellung.
 
-Pro Gebinde und Blattabschnitt erscheinen die **maßgeblichen Messungen für Masse und Fläche**. Beide können aus derselben Messung stammen. Je Dimension wird die höchste Ausschöpfung ausgewählt:
+Schon vor Abschluss eines Gebindes werden alle verfügbaren Messwerte umgerechnet und geprüft. Die Freigabe erfordert Vollständigkeit, einen gemeinsamen bestandenen Pfad des Messobjekts und das Fehlen einer manuellen Sperre.
+
+Pro Gebinde und Blattabschnitt erscheinen die **maßgeblichen Messungen für Masse und Fläche**. Je Dimension zählt die höchste Ausschöpfung aus allen direkten und umgerechneten Werten. So kann auch eine Oberflächenmessung die Gesamtaktivität bestimmen. Stammt beides aus derselben Messung, erscheint sie einmal.
 
 $$
 q_M = \frac{OG_M}{FGW_M},\qquad q_A = \frac{OG_A}{FGW_A}

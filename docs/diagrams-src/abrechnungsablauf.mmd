@@ -1,4 +1,4 @@
-%% Allgemeiner Ablauf neuer Abrechnungen – Stand des Projektcodes: 2026-12-15 · v14.
+%% Allgemeiner Ablauf neuer Abrechnungen – Stand des Projektcodes: 2026-12-16 · v15.
 %% Quellen: packages/reports/src/capturedCalculation.ts; src/lib/releaseAssessment.ts;
 %% src/lib/measurementEvaluation.ts; packages/protocol/src/measurementReferences.ts;
 %% src/lib/releaseEval.ts; src/lib/reports/containerReport.ts; server/native/src/api/reports.rs.
@@ -29,7 +29,7 @@ flowchart TD
         SCALE --> UNITS
         METHOD -->|MC2| MC2["Netto- und Nulleffektimpulsrate, jeweilige Messzeit<br/>Detektorfläche, NV-gewichtete Effizienz, Geometriefaktoren<br/>Zähl- und Kalibrierunsicherheit, statistische Parameter<br/>OG und NWG je Messpunkt; größte OG verwenden"]
         METHOD -->|Weitere Geräte| OTHER["Gespeicherte Aktivitätssummen, Einheit und Gammaanteil<br/>Gemeinsame Aktivitätsauswertung<br/>Separate NWG-Prüfung nur bei vorhandener Verfahrensauswertung"]
-        UNITS["Masse und Fläche direkt prüfen. MC2 zählt zur Fläche.<br/>Nur bei vollständigem Gebinde fehlende Dimension umrechnen<br/>OG_M in Bq/g und OG_A in Bq/cm²<br/>OG_A = OG_M × c; Bq/m² = Bq/cm² × 10000<br/>Für die Freigabe zählt OG, nicht der beste Schätzwert"]
+        UNITS["Für jede Messung beide OG ermitteln, auch bei gemischten Gebinden<br/>OG_M in Bq/g und OG_A in Bq/cm²<br/>OG_A = OG_M × c oder OG_M = OG_A / c<br/>Werte in Bq/m² durch 10.000 teilen für Bq/cm²"]
         MC2 --> UNITS
         OTHER --> UNITS
     end
@@ -43,7 +43,7 @@ flowchart TD
         LIMIT --> PROCEDURE["Aktivität zuerst vergleichen · OG_eff ≤ FGW_eff<br/>GS-Nullbefund nach Co-60-Regel<br/>Bei positivem GS-Befund nach bestandenem Vergleich<br/>jede Nuklid-NWG ohne Faktoren prüfen<br/>Fall 1 bei pᵢ &gt; 0 · NWG ≤ pᵢ × FGW_NV<br/>Fall 2 bei pᵢ = 0 oder fehlend · NWG ≤ pγ × FGW_NV<br/>MC2 je Punkt · NWG &lt; FGW_NV × SW"]
         PROCEDURE --> TEST{"Alle erforderlichen Prüfungen im Gebinde bestanden<br/>und keine manuelle Nichtfreigabe?"}
         TEST -->|Fehlende Grundlage| PENDING
-        TEST -->|Nein| EXCEPTION{"Nur direkte OF-Überschreitungen von MC2, CoMo oder LB124<br/>auch allein durch SW oder KF?<br/>Gebinde vollständig, Masse und Fläche direkt gemessen?<br/>Mindestens eine GS-Probe, alle gültigen GS negativ und geeignet?<br/>Alle übrigen Anforderungen erfüllt?"}
+        TEST -->|Nein| EXCEPTION{"Direkte OF-Überschreitung mit MC2, CoMo oder LB124?<br/>Jede Massenüberschreitung stammt aus der Umrechnung<br/>derselben OF-Überschreitung im selben Pfadpaar?<br/>Gebinde vollständig, Masse und Fläche direkt gemessen?<br/>Mindestens eine GS-Probe, alle gültigen GS negativ und geeignet?<br/>Alle übrigen Anforderungen erfüllt?"}
         EXCEPTION -->|Ja| WAIVE["OFK-Ausnahme am Pfad dokumentieren<br/>Eine Probe genügt ohne Rasterabgleich<br/>OG, FGW, Ausschöpfung und Punktbewertungen erhalten<br/>Kein Abzug natürlicher Strahler"]
         WAIVE --> PASS
         EXCEPTION -->|Nein| FAILED["Pfad nicht bestanden<br/>Überschreitung, ungeeignetes Verfahren<br/>oder manuelle Nichtfreigabe mit Grund"]
@@ -60,7 +60,7 @@ flowchart TD
         ASSIGN --> SHEETS
         NORELEASE --> SHEETS
         SHEETS["Blätter nach FMK, Charge und Pfad bilden<br/>SON und NEM zusätzlich nach Stoffklasse<br/>Bei entsprechender NEM-Klasse zusätzlich nach Metall<br/>Nicht freigabefähige Ergebnisse gesondert ausweisen<br/>OFK-Hinweis je Abschnitt mit Gebindenummern,<br/>Probenarten und ggf. Faktorbezug"]
-        SHEETS --> DETAILS["Gebindeabrechnung · Details<br/>Alle ausgewerteten Messungen mit Datum und Kennung<br/>Messmasse, wahre und wirksame Fläche, Verfahren<br/>OG, FGW, SW, KF und Hinweise; keine Summenzeile"]
+        SHEETS --> DETAILS["Gebindeabrechnung · Details<br/>Alle ausgewerteten Messungen mit Datum und Kennung<br/>Messmasse, wahre und wirksame Fläche, Verfahren<br/>OG und FGW in beiden Einheiten mit SW und KF<br/>Einzelpfad mit umgerechnetem FGW und nur einer Entscheidung"]
         SHEETS --> MAXIMA["Tagesabrechnung · Maximalwerte je Gebinde und Blatt<br/>q_M = OG_M,eff / FGW_M,eff<br/>q_A = OG_A,eff / FGW_A,eff<br/>Massen- und Flächenmaximum getrennt auswählen<br/>Dieselbe Messung nur einmal darstellen"]
         MAXIMA --> TIES["Auswahl anhand ungerundeter Werte<br/>Bei Gleichstand: Messzeitpunkt, Mess-ID, Revisionskennung<br/>Werte und Faktoren jeweils aus der zugehörigen Messung<br/>Fehlende erforderliche Vergleiche: Maximum unvollständig"]
         MASS["Reststoffmasse des jeweiligen Blattanteils in kg<br/>Erfasste Stoffklassenmassen sind bereits netto nach Innentara<br/>Keine Innentara erneut abziehen"] -.-> ACTIVITY

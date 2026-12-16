@@ -40,15 +40,15 @@ Das manuelle Messdatum hat Vorrang. KF bleibt Bestandteil des Bestehensvergleich
 
 ## 6) Maßgebliche Messungen und Gesamtaktivität
 
-Pro Gebinde zählen nur die gültigen Messungen der jeweiligen Dimension. MC2 gehört zur Fläche. Fehlt bei einem vollständigen Gebinde eine Dimension, wird für den erforderlichen Vergleich umgerechnet. Bei einem unvollständigen Gebinde bleibt dieser Vergleich offen. Für den Umrechnungsfaktor gilt der Messungswert vor dem berechneten Wert und zuletzt der FMK-Standardwert.
+Ab Berichtssnapshot v15 geht jede gültige Messung in den Massen- und den Flächenvergleich ein. Das gilt auch für gemischte Gebinde und bereits vor Abschluss eines Gebindes. Bei MC2, CoMo und LB124 mit einer Oberflächenmessung wird die massenspezifische OG aus der flächenspezifischen OG berechnet. Die Umrechnung verwendet den Faktor der Messung, ersatzweise den aus Masse und wirksamer Fläche berechneten Faktor und zuletzt den FMK-Standardwert.
 
 $$
 A_{eff}=\min(A_{wahr}, A_{max}),\quad c=\frac{m_{kg}}{10 A_{eff}},\quad X_A=X_M c,\quad X_M=X_A/c
 $$
 
-Für die Umrechnung der OG werden Flächen in m² eingesetzt. Ohne Begrenzung gilt die wahre Fläche. Ohne gültigen Faktor bleibt eine erforderliche Umrechnung offen. Die GS-Nachweisgrenzen werden in der ursprünglichen Messdimension geprüft.
+Für die Umrechnung der OG werden Flächen in m² eingesetzt. Ohne Begrenzung gilt die wahre Fläche. Bei einem Pfadpaar wird jede OG mit dem FGW ihrer Einheit verglichen. KF und SW gelten jeweils für den zugehörigen Pfad. Bei einem Einzelpfad werden OG und FGW in beiden Einheiten ausgegeben. Nur der konfigurierte Vergleich entscheidet. Fehlt der Umrechnungsfaktor, bleibt ein davon abhängiger Vergleich offen. Für die Co-60-NWG eines GS-Nullbefunds zählt weiterhin die ursprüngliche Messdimension. Bei positivem Befund wird die Nuklid-NWG in die jeweilige Vergleichseinheit umgerechnet.
 
-In der Tagesabrechnung werden die Messungen mit der höchsten massen- und flächenspezifischen Ausschöpfung getrennt bestimmt. Fallen beide Maxima auf dieselbe Messung, wird diese einmal angezeigt. Die Gesamtaktivität verwendet weiterhin die Messung mit der höchsten **Massenausschöpfung**:
+In der Tagesabrechnung werden die Messungen mit der höchsten massen- und flächenspezifischen Ausschöpfung getrennt bestimmt. Direkte und umgerechnete Werte zählen gleichermaßen. Fallen beide Maxima auf dieselbe Messung, wird diese einmal angezeigt. Die Gesamtaktivität folgt aus der höchsten **Massenausschöpfung**.
 
 $$
 m^* = \operatorname{argmax}_m \frac{OG_{M,m}}{FGW_{M,m}}, \qquad
@@ -72,6 +72,17 @@ Standardwerte: Nulleffekt 5 Ips, Nulleffektmesszeit 100 s, Messzeit 10 s. Die De
 Für aktuelle Auswertungen gilt bei MC2 und Gammaspektrometrie gleichermaßen: Ein negativer Nettoeffekt geht effektiv als 0 ein. Das gilt unabhängig vom Importdatum.
 
 Bei MC2 wird die effektive Nettoimpulsrate auf mindestens 0 begrenzt. Die statistische Unsicherheit verwendet weiterhin die gemessenen Brutto- und Hintergrundzählraten; Nachweisgrenzen und Konfidenzgrenzen werden weiterhin berechnet. Bei GS wird jeder negative ME-Wert im Originalprotokoll vor der Summenbildung auf 0 begrenzt. UG, OG und BS bleiben unverändert. Originalprotokolle und signierte Messdaten werden nicht überschrieben. Fehlt ein benötigtes Original, wird die Auswertung als nicht verfügbar angezeigt.
+
+### MC2-Nachmessungen ab Berichtssnapshot v16
+
+Eine [Nachmessung](../user-guide/containers.md#einzelne-flachen-mit-dem-microcont-2-nachmessen)
+löst den ausdrücklich verknüpften älteren Punkt auf derselben Rasterfläche ab.
+Für die Gebindewertung entfällt der Punkt erst, wenn alle seine Zuordnungen
+abgelöst sind. Punkte ohne Zuordnung bleiben aktiv. Für die OG zählt je Messreihe
+das Maximum der aktiven Punkte ab der Erkennungsgrenze. Liegen alle aktiven
+Punkte darunter, beträgt die OG für die Freigabe 0. Die NWG-Prüfung umfasst
+alle aktiven Punkte, auch diejenigen unter der Erkennungsgrenze. Sind keine
+Punkte mehr aktiv, entfällt die Messreihe für beide Prüfungen.
 
 ## 9) Gammaspektrometrie ab Berichtssnapshot v13
 
@@ -98,14 +109,16 @@ $$
 
 Die Linien-NWG ist kein Ersatz. Weder Messzeit noch SW, KF, Entnahmefaktor oder Flächenskalierung verändern diese NWG-Prüfung. Bei mehreren betroffenen Nukliden nennt die Anwendung jedes einmal.
 
-Seit v8 enthalten die Snapshots die benötigten GS-Originale innerhalb der bestehenden Größenbegrenzung. Ausgestellte Abrechnungen bis v13 bleiben mit ihren damaligen Regeln prüfbar. Beim Rollout zuerst die Clients mit v14-Leseunterstützung aktualisieren, anschließend den Server. Offene ältere Vorbereitungen müssen neu erstellt werden.
+Seit v8 enthalten die Snapshots die benötigten GS-Originale innerhalb der bestehenden Größenbegrenzung. Bereits ausgestellte Abrechnungen bleiben mit ihren damaligen Regeln prüfbar. In v13 und v14 wurden bei gemischten Gebinden nur die direkten Messgrößen verglichen. Beim Rollout zuerst die Clients mit v15-Leseunterstützung aktualisieren, anschließend den Server. Offene ältere Vorbereitungen müssen neu erstellt werden.
 
 
 ## Gebindebezogene OFK-Ausnahme ab v14 {#ofk-ausnahme}
 
 Historische Snapshots bis einschließlich v13 werden weiterhin ohne diese Ausnahme geprüft. Die Software prüft zuerst alle Einzelmessungen und die Eignung der Verfahren. Nur bei einem vollständigen Gebinde mit direkten Massen- und Flächenmessungen kommt die Ausnahme infrage. Mindestens eine gültige GS-Analyse muss vorliegen. Sämtliche gültigen GS-Analysen müssen auswertbar sein, einen Nullbefund ergeben und die Co-60-Prüfung einschließlich der Messzeitregel bestehen. Eine Probe genügt unabhängig von der Zuordnung zu auffälligen Rasterzellen.
 
-Überschreiten ausschließlich direkte OFK-Messungen mit MC2, CoMo oder LB124 am Pfad `OF` den Grenzwert, kann das Gebinde den geprüften Pfad trotzdem bestehen. Das gilt auch, wenn erst SW oder KF die Überschreitung im Vergleich $OG/KF > FGW_{NV} \cdot SW$ bewirkt. Alle anderen erforderlichen Prüfungen müssen bestanden sein. Fehlende Nachweise, ungeeignete Verfahren, verletzte NWG, andere Pfadüberschreitungen und manuelle Nichtfreigaben bleiben wirksam. Für das Messobjekt müssen alle Mitglieder denselben Hauptpfad einschließlich seines Zusatzpfads bestehen.
+Bei einer direkten OFK-Überschreitung mit MC2, CoMo oder LB124 am Pfad `OF` kann das Gebinde den geprüften Pfad trotzdem bestehen. Das gilt auch, wenn erst SW oder KF die Überschreitung im Vergleich $OG/KF > FGW_{NV} \cdot SW$ bewirkt.
+
+**Ab v15** kann die Ausnahme zusätzlich die umgerechnete Massenüberschreitung **derselben Messung im selben Pfadpaar** abdecken. Überschreitet die Messung nur den Massen-FGW, bleibt der Pfad ausgeschlossen. Auch eine direkte OF-Überschreitung einer anderen Messung ändert daran nichts. Alle übrigen Prüfungen müssen bestanden sein. Fehlende Nachweise, ungeeignete Verfahren, verletzte NWG und manuelle Nichtfreigaben bleiben wirksam. Für das Messobjekt müssen alle Mitglieder denselben Hauptpfad einschließlich seines Zusatzpfads bestehen.
 
 Die Ausnahme beruht auf der Annahme natürlicher Beiträge. Bei einem anthropogenen GS-Befund bleibt die reguläre Bewertung bestehen. Es erfolgt kein rechnerischer Abzug natürlicher Strahler. Messpunkte, Rastermarkierungen, OG, Grenzwerte und Ausschöpfungen bleiben sichtbar. Die Gesamtaktivität ergibt sich weiterhin aus dem Massenmaximum. Die Softwareprüfung ersetzt keine fachliche oder regulatorische Beurteilung dieser Annahme.
 

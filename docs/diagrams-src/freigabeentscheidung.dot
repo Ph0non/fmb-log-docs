@@ -39,7 +39,7 @@ digraph Freigabeentscheidung {
 
     node [fillcolor="#DDF5EA", color="#51A385", fontcolor="#125943"]
     nullwert [label=<<B>Aktivität mit 0 ansetzen</B><BR/>Kein relevantes Nuklid über der EKG nachgewiesen.>]
-    frei [label=<<B>Gebinde ist<BR/>freigabefähig</B>>]
+    frei [label=<<B>GS-Prüfung bestanden</B><BR/>Weiter zur Pfadprüfung je Gebinde.>]
     node [fillcolor="#FDE9E7", color="#CE756A", fontcolor="#8C3028"]
     laenger [label=<<B>Gebinde ist nicht freigabefähig</B><BR/>NWG nicht erreicht. Messzeit verlängern.>]
     zu_hoch [label=<<B>Gebinde ist nicht<BR/>freigabefähig</B><BR/>FGW überschritten.>]
@@ -68,45 +68,31 @@ digraph Freigabeentscheidung {
     graph [style="rounded,filled", color="#D6E3EE", fillcolor="#F4F8FC", margin=16,
            label=<<FONT POINT-SIZE="16"><B>02   Freigabeentscheidung je Gebinde</B></FONT>>]
     node [fillcolor="#DFEEFC", color="#669AC9"]
-    beide [label=<<B>Liegen sowohl oberflächen- als auch massenspezifische<BR/>Messungen für das Gebinde vor?</B>>]
-    voll [label=<<B>Ist das Gebinde als<BR/>vollständig markiert?</B>>]
-    erkannt [label=<<B>Hat die Gammaspektrometrie<BR/>am Gebinde anthropogene<BR/>Radionuklide nachgewiesen?</B>>]
+    umrechnen [label=<<B>Jede gültige Messung in beiden Einheiten auswerten</B><BR/>Auch bei gemischten und unvollständigen Gebinden.<BR/>OG in Bq/g × c = OG in Bq/cm²<BR/>OG in Bq/cm² / c = OG in Bq/g>]
+    faktor [fillcolor="white", label=<<B>Umrechnungsfaktor c in g/cm²</B><BR/>Messungswert, sonst Masse [kg] / (10 × wirksame Fläche [m²]),<BR/>sonst FMK-Standardwert.>]
+    vergleich [label=<<B>Hauptpfad und ggf. Zusatzpfad prüfen</B><BR/>Je Pfad OG / KF ≤ FGW × SW.<BR/>Beim Einzelpfad den FGW in beiden Einheiten anzeigen.<BR/>Es zählt nur der konfigurierte Vergleich.>]
+    bestanden [label=<<B>Alle erforderlichen Prüfungen bestanden?</B>>]
+    ausnahme [label=<<B>Greift die OFK-Ausnahme?</B><BR/>Direkte OF-Überschreitung mit MC2, CoMo oder LB124.<BR/>Eine Massenüberschreitung ist nur mit abgedeckt, wenn sie<BR/>aus derselben Messung im selben Pfadpaar stammt.<BR/>Alle anderen Prüfungen müssen bestanden sein.>]
+    voraussetzung [fillcolor="white", label=<<B>Voraussetzungen der OFK-Ausnahme</B><BR/>Vollständiges Gebinde mit direkten Massen- und Flächenmessungen.<BR/>Mindestens eine GS-Analyse. Alle gültigen GS-Befunde negativ<BR/>und Co-60-Prüfung bestanden. Keine manuelle Sperre.>]
+    hinweis [fillcolor="white", label=<<B>Ausnahme dokumentieren</B><BR/>Beide Überschreitungen und die tatsächlichen Werte<BR/>für Raster, Maxima und Gesamtaktivität beibehalten.>]
+    voll [label=<<B>Gebinde vollständig und ohne manuelle Sperre?</B>>]
+    offen [fillcolor="#FFF1CE", color="#D1A04C", fontcolor="#795011",
+      label=<<B>Bewertung offen</B><BR/>Fehlende Grundlagen ergänzen.>]
+    abgelehnt [fillcolor="#FDE9E7", color="#CE756A", fontcolor="#8C3028", label=<<B>Pfad ausgeschlossen</B>>]
+    geeignet [fillcolor="#DDF5EA", color="#51A385", fontcolor="#125943",
+      label=<<B>Pfad für dieses Gebinde bestanden</B><BR/>Gemeinsamen Pfad für das Messobjekt prüfen.>]
 
-    node [fillcolor="white", color="#AABFCE"]
-    getrennt [label=<<B>Messgrößen getrennt vergleichen</B><BR/>Massenspezifische Messwerte nur mit dem<BR/>massenspezifischen FGW vergleichen, flächenspezifische<BR/>nur mit dem oberflächenspezifischen FGW.>]
-    umrechnen [label=<<B>Fehlende Messgröße berechnen</B><BR/>Die hinterlegten Faktoren der Messung verwenden.<BR ALIGN="LEFT"/><BR ALIGN="LEFT"/>
-•  Mittelungs-/Bezugsmasse [kg]<BR ALIGN="LEFT"/>
-•  Wahre Messfläche [m²]<BR ALIGN="LEFT"/>
-•  Umrechnung [g/cm²]<BR ALIGN="LEFT"/>>]
-    vergleich [label=<<B>Mit dem zugehörigen FGW vergleichen</B><BR/>Für die fehlende Messgröße den<BR/>umgerechneten Wert verwenden.>]
-    og [label=<<B>Mit der ermittelten OG der Aktivität<BR/>den FGW prüfen</B><BR/>Weiter bei der FGW-Prüfung in Abschnitt 01.>]
-    node [fillcolor="#FFF1CE", color="#D1A04C", fontcolor="#795011"]
-    offen [label=<<B>Ablauf offen</B><BR/>Für unvollständige Gebinde fehlt<BR/>eine Vorgabe zur Umrechnung.>]
-    abzug [label=<<B>Natürliche Strahler abziehen</B><BR/>Noch nicht implementiert.>]
-    ausnahme [fillcolor="#DDF5EA", color="#51A385", fontcolor="#125943",
-      label=<<B>Gebinde ist freigabefähig</B><BR/>Siehe Hinweis zur Oberflächenkontamination.<BR/>NWG-Prüfung aus Abschnitt 01 beachten.>]
-    voraussetzung [fontcolor="#18354F", color="#AABFCE", fillcolor="#EDF1F6",
-      label=<<B>Wann passt der Hinweistext?</B><BR/>Bei mindestens einem OFK-Wert liegt die OG über dem FGW für Oberflächenkontamination.<BR/>Die radiochemische Auswertung aller Kratz- und Wischproben belegt ausschließlich natürliche Beiträge.>]
-    hinweis [fontcolor="#18354F", color="#AABFCE", fillcolor="white",
-      label=<<B>Hinweistext zur Oberflächenkontamination (OFK)</B><BR ALIGN="LEFT"/><BR ALIGN="LEFT"/>
-Die Gebinde xy weisen mindestens einen OFK-Wert auf, dessen Obere Grenze des<BR ALIGN="LEFT"/>
-Überdeckungsintervalls den Freigabewert der Oberflächenkontamination (gemäß StrlSchV,<BR ALIGN="LEFT"/>
-Anlage 4, Tabelle 1, Sp. 5) überschreitet. Die radiochemische Auswertung sämtlicher Kratz- und<BR ALIGN="LEFT"/>
-Wischproben der betreffenden Gebinde ergab, dass nur natürliche Strahler zur Aktivität<BR ALIGN="LEFT"/>
-beitragen. Es wird daher geschlussfolgert, dass die aufgrund der<BR ALIGN="LEFT"/>
-Oberflächenkontaminationsmessungen bestimmten Aktivitäten auch nur durch natürliche<BR ALIGN="LEFT"/>
-Strahler verursacht werden. Somit sind die Gebinde freigabefähig.<BR ALIGN="LEFT"/>>]
-
-    beide -> getrennt [label=" Ja", minlen=2]
-    beide -> voll [label=" Nein", minlen=2]
-    getrennt -> erkannt [minlen=2]
-    erkannt -> ausnahme [label=" Nein"]
-    erkannt -> abzug [label=" Ja"]
-    abzug -> og
-    voll -> offen [label=" Nein"]
-    voll -> umrechnen [label=" Ja", minlen=2]
-    umrechnen -> vergleich
-    ausnahme -> voraussetzung -> hinweis [style=dashed, arrowhead=none]
-    {og vergleich} -> voraussetzung [style=invis]
+    faktor -> umrechnen [style=dashed]
+    umrechnen -> vergleich -> bestanden
+    bestanden -> voll [label=" Ja"]
+    bestanden -> offen [label=" Grundlage fehlt"]
+    bestanden -> ausnahme [label=" Nein"]
+    voraussetzung -> ausnahme [style=dashed]
+    ausnahme -> hinweis [label=" Ja"]
+    hinweis -> geeignet
+    ausnahme -> abgelehnt [label=" Nein"]
+    voll -> geeignet [label=" Ja"]
+    voll -> offen [label=" Unvollständig"]
+    voll -> abgelehnt [label=" Manuell gesperrt"]
   }
 }
