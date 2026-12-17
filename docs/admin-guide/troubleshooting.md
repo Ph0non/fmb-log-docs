@@ -1,5 +1,15 @@
 # Fehlerbehebung
 
+## Schwarzes Fenster unter Debian mit X11
+
+Wenn die Titelleiste sichtbar ist und der Inhalt schwarz bleibt, schließen Sie FMB Log und starten Sie den Client einmal im Terminal.
+
+```bash
+WEBKIT_DISABLE_DMABUF_RENDERER=1 /usr/bin/fmb-log-v2
+```
+
+Erscheint jetzt die Oberfläche, betrifft das Problem die Darstellung durch WebKitGTK. Bei Version 2.15.1 können Sie diesen Startbefehl bis zum Update verwenden. Neuere Builds setzen die Variable in X11-Sitzungen automatisch, sofern sie noch nicht gesetzt ist. Die Einstellung gilt nur für den Client und seine Kindprozesse. Das lokale Profil kann unverändert bleiben.
+
 ## Verbindung zum Dienst schlägt fehl
 
 Prüfen Sie die WSS-Adresse einschließlich Port und `/v1/transport/ws`, die Systemzeit sowie die von der Administration erhaltene v3-Autoconf. Die Anwendung verbindet sich direkt über TLS 1.3 ohne Proxy/PAC. Die Firewall muss diesen Verkehr zulassen.

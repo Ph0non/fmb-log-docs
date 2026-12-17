@@ -12,6 +12,7 @@ Die ADRs sind primär für Admins/Key‑User und technische Betreiber gedacht, u
 ## Aktuelle Architektur
 
 - [ADR-007: PostgreSQL-Dienst mit IPLD und lokalem Offline-Bestand](./adr-007-server-ipld.md)
+- [Graphansicht im Serverclient – Datenstand, Abnahme und Laufzeiten](./graphansicht.md)
 
 ### Messprotokolle auf Desktop und Server
 

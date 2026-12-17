@@ -46,6 +46,7 @@ export default defineConfig({
 					items: [
 						{ text: "Überblick", link: "/user-guide/" },
 						{ text: "Schnellstart", link: "/user-guide/quickstart" },
+						{ text: "Graphansicht", link: "/user-guide/graphansicht" },
 						{ text: "Suche & Nachweise", link: "/user-guide/search" },
 						{ text: "Datenqualität", link: "/user-guide/data-quality" },
 						{ text: "Gebinde & Messungen", link: "/user-guide/containers" },
@@ -107,6 +108,10 @@ export default defineConfig({
 						{
 							text: "ADR-007: Server & IPLD",
 							link: "/architecture/adr-007-server-ipld",
+						},
+						{
+							text: "Graphansicht im Serverclient",
+							link: "/architecture/graphansicht",
 						},
 						{
 							text: "ADR‑001: CR‑SQLite (historisch)",

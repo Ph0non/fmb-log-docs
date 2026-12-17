@@ -7,6 +7,7 @@ FMB Log ist bewusst so aufgebaut, dass typische Aufgaben schnell erreichbar sind
 ## Inhalt
 
 - [Schnellstart](./quickstart.md)
+- [Graphansicht](./graphansicht.md)
 - [Suche & Nachweise](./search.md)
 - [Datenqualität](./data-quality.md)
 - [Gebinde & Messungen](./containers.md)

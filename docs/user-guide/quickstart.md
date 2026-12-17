@@ -26,6 +26,8 @@ Nach der ersten erfolgreichen Anmeldung können Sie denselben Arbeitsplatz mit *
 
 Die **Übersicht** zeigt den lokal verfügbaren Stand. Sichtbare Bereiche und Aktionen hängen von Ihren Rechten ab.
 
+Öffnen Sie unter **Synchronisationsdetails** die [Graphansicht](./graphansicht.md), um von einer Messung zum Gebinde zu gelangen, eine Bewertung nachzuvollziehen oder zwei Fassungen zu vergleichen.
+
 1. Stammdaten und FMK prüfen beziehungsweise auswählen.
 2. Gebinde anlegen oder öffnen.
 3. Messprotokolle importieren und Messungen prüfen.
