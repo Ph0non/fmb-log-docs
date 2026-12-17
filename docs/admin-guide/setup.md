@@ -21,6 +21,43 @@ Port 80 ist möglich, wenn dieselbe Server-IP dort noch keinen Listener besitzt.
 
 Der Dienst lässt 32 gleichzeitige TCP-Verbindungen je Quell-IP und 64 insgesamt zu; acht API-Aufrufe je Verbindung und höchstens 32 insgesamt werden gleichzeitig bearbeitet. Auch 20 Clients hinter derselben NAT-/VPN-Adresse oder auf einem Terminalserver können dadurch arbeiten. Fachliche Anfragen sind auf 120 je Minute pro geprüfter vollständiger Sitzung begrenzt. Anonyme Anfragen, Anmeldung und Sicherheitsänderungen teilen weiterhin 120 Anfragen je Minute und Quell-IP; Passwortanmeldungen sind zusätzlich auf zehn je Minute und Nutzername begrenzt. Prüfen Sie die tatsächliche Netzstruktur bei der Mehrplatzabnahme.
 
+## Debian-Client installieren oder aktualisieren
+
+Für Debian 13 auf amd64 verwenden Sie die veröffentlichte **Clientversion**.
+Beenden Sie FMB Log vor einem manuellen Update. Das Paket `fmblog-client`
+enthält die Desktop-Anwendung. Die Serverinstallation bleibt unabhängig davon.
+
+Für den HTTP-Download benötigen Sie `curl` und zur Signaturprüfung `minisign`
+(`sudo apt install curl minisign`). Gleichen Sie den öffentlichen Schlüssel vor
+der ersten Installation mit Ihrer Administration über einen vertrauenswürdigen Weg ab.
+
+```bash
+(
+set -eu
+VERSION="2.15.1"  # Beispiel, veröffentlichte Clientversion einsetzen
+HOST="fmblog.example"  # Hostname oder IP des internen Download-Dienstes
+PAKET="fmblog-client_${VERSION}-1_amd64.deb"
+URL="http://${HOST}/gitlab/fmblog-downloads/client/${VERSION}/${PAKET}"
+SCHLUESSEL="RWRDeyRLd8W0Y7XnitJKTQtDAgrxxAsjMflUP7jYFECInKAkTPGmoOmP"
+mkdir -p "$HOME/Downloads"
+cd "$HOME/Downloads"
+curl -fSL --retry 3 "$URL" -o "$PAKET"
+curl -fSL --retry 3 "$URL.sig" -o "$PAKET.sig"
+base64 -d "$PAKET.sig" > "$PAKET.minisig"
+minisign -Vm "$PAKET" -P "$SCHLUESSEL" -x "$PAKET.minisig"
+test "$(dpkg-deb -f "$PAKET" Package)" = "fmblog-client"
+test "$(dpkg-deb -f "$PAKET" Version)" = "$VERSION-1"
+sudo apt install "./$PAKET"
+)
+```
+
+Starten Sie **FMB Log v2** im Anwendungsmenü oder mit `fmb-log-v2`.
+Bei einem eingerichteten Serverprofil können Sie künftig unter **Updates**
+automatisch oder manuell suchen. **Jetzt installieren** benötigt eine
+administrative Freigabe. Nach erfolgreicher Installation startet die App neu.
+Falls die Freigabe oder die Installation fehlschlägt, verwenden Sie den
+obigen Ablauf. Dabei löst `apt` auch neue Abhängigkeiten auf.
+
 ## Arbeitsplatz verbinden
 
 Die Administration übergibt die unsignierte v3-Autoconf vertrauenswürdig. In FMB Log wählen Sie **Serververbindung einrichten → Autoconf-Datei auswählen** und bestätigen **Prüfen und verwenden**. Ein Zertifikatswechsel erfolgt ausschließlich mit `sudo fmblog-server rotate-tls-certificate` und verlangt einen erneuten Import auf allen Clients; Neustarts und Updates ersetzen das Zertifikat nicht.

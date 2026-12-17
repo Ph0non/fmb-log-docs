@@ -56,14 +56,21 @@ Update-Dateien ersetzt nicht deren Signaturprüfung.
 ### 10.2 Release-Artefakte und Hosting
 
 Ab Client 2.12.2 bestimmt der Host im aktiven FMBlog-Serverprofil die Updatequelle.
-Die Updateprüfung liest `http://<Host>/gitlab/fmblog-downloads/client/stable/update.json`.
-Sie prüft die Signatur des Manifests, die Prüfsumme des verschlüsselten Archivs und
-die Signatur des entpackten Installers. Ohne eingerichtetes Profil pausiert sie.
+Ohne eingerichtetes Profil pausiert die Updateprüfung. Unter
+`http://<Host>/gitlab/fmblog-downloads/client/stable/` liest Windows
+`update.json` und Debian 13 (amd64) `update-deb.json`. Beide prüfen das
+signierte Manifest, den versionsgebundenen Pfad und die SHA-256-Prüfsumme.
+Windows prüft nach dem Entschlüsseln die Signatur des NSIS-Installers.
+Debian prüft die Signatur des vollständigen Pakets einschließlich der
+signierten Clientversion. Tauri führt die Installation mit Systemfreigabe
+über `dpkg` aus und FMB Log startet anschließend neu.
 
 Windows-Installer stehen in den Releases von `Phonon/fmblog`. Für die manuelle
 Installation lautet der anonyme Downloadpfad `/gitlab/fmblog-downloads/client/<Version>/setup.exe`.
-Serverpakete erscheinen in der Generic Package Registry desselben Projekts als
-`fmblog-server`. Ältere v2-Clients erreichen das einmalige Übergangsupdate
+Debian-Pakete erscheinen in der Generic Package Registry desselben Projekts
+als `fmblog-client` und `fmblog-server`. Die [Anleitung für Debian](./setup.md#debian-client-installieren-oder-aktualisieren)
+beschreibt den manuellen Download und die Signaturprüfung.
+Ältere v2-Clients erreichen das einmalige Übergangsupdate
 2.12.2 über ihren bisherigen GitHub-Kanal `client-v2-updates`.
 
 Vollständige Einrichtung und Fehlerbehandlung stehen in `ci/RELEASES.md` im Repository.
@@ -84,7 +91,7 @@ Update‑Einstellungen werden **nur lokal** gespeichert. Client v2 speichert sie
 
 ::: info Zusammenfassung (Updater)
 - Signierung: Private Key nur im Build/CI, Public Key in der App.
-- Interne Updates verwenden das verschlüsselte Archiv des signierten Client-Releases.
+- Windows verwendet ein verschlüsseltes Archiv, Debian ein signiertes DEB-Paket.
 - Nutzer: Start‑Check + Dialog + manuelle Prüfung in **Updates**.
 :::
 
